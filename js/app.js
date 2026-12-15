@@ -117,6 +117,7 @@ let SP = [], BY = {}, CARTE = null;
 const GD = {}, GLOAD = {};
 let SONS = null;
 const inatImg = (id, ext, size = 'medium') => `https://inaturalist-open-data.s3.amazonaws.com/photos/${id}/${size}.${ext}`;
+const PAYS = { GF: 'Guyane', SR: 'Suriname', GY: 'Guyana', BR: 'Brésil', VE: 'Venezuela', Fr: 'France' };
 const LICS = { 'cc0': 'CC0', 'cc-by': 'CC BY', 'cc-by-nc': 'CC BY-NC', 'cc-by-sa': 'CC BY-SA', 'cc-by-nc-sa': 'CC BY-NC-SA' };
 
 async function loadBase() {
@@ -357,7 +358,7 @@ function pageFiche(id) {
       <div class="meta">${tags.join('')}</div>
       ${st ? `<p class="note">En quiz : ${st.ok} bonne${st.ok > 1 ? 's' : ''} réponse${st.ok > 1 ? 's' : ''}, ${st.ko} erreur${st.ko > 1 ? 's' : ''}.</p>` : ''}
       <button class="vu ${Store.d.vu[s.id] ? 'on' : ''}" id="vu">${I.eye}<span>${Store.d.vu[s.id] ? 'Vue sur le terrain le ' + new Date(Store.d.vu[s.id]).toLocaleDateString('fr-FR') : 'Je l\'ai vue sur le terrain'}</span></button>
-      ${s.sons.length ? `<div class="panel"><h3>${s.g === 'oiseaux' ? 'Chants et cris' : 'Chant'}</h3>${s.sons.map((x, i) => `<div class="son"><button class="play" data-u="${esc(x.u)}">${I.play}</button><div><b>${x.type ? esc(x.type) : 'Enregistrement'}${x.pays ? ' · ' + esc(x.pays) : ''}${x.dur ? ' · ' + x.dur + ' s' : ''}</b><small>© ${esc(x.by || '')}${x.xc ? ` · <a href="https://xeno-canto.org/${x.xc}" target="_blank" rel="noopener">XC${x.xc}</a>` : ''}${x.lic ? ' · ' + (LICS[x.lic] || x.lic) : ''}</small></div></div>`).join('')}</div>` : ''}
+      ${s.sons.length ? `<div class="panel"><h3>${s.g === 'oiseaux' ? 'Chants et cris' : 'Chant'}</h3>${s.sons.map((x, i) => `<div class="son"><button class="play" data-u="${esc(x.u)}">${I.play}</button><div><b>${x.type ? esc(typeFR(x.type)) : 'Enregistrement'}${x.pays ? ' · ' + esc(PAYS[x.pays] || x.pays) : ''}${x.dur ? ' · ' + x.dur + ' s' : ''}</b><small>© ${esc(x.by || '')}${x.xc ? ` · <a href="https://xeno-canto.org/${x.xc}" target="_blank" rel="noopener">XC${x.xc}</a>` : ''}${x.lic ? ' · ' + (LICS[x.lic] || x.lic) : ''}</small></div></div>`).join('')}</div>` : ''}
       ${kv.length ? `<div class="panel"><h3>En bref</h3><dl class="kv">${kv.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div>` : ''}
       ${s.crit.length ? `<div class="panel"><h3>Critères d'identification</h3><ul class="crit">${s.crit.map(c => `<li>${esc(c)}</li>`).join('')}</ul></div>` : ''}
       ${confs.length ? `<div class="panel"><h3>Confusions possibles</h3><p style="margin:0">${confs.join(', ')}</p></div>` : ''}
@@ -379,6 +380,7 @@ function distMap(pts, col) {
     ${pts.map(([lo, la]) => { const [x, y] = P(lo, la); return `<circle cx="${x}" cy="${y}" r="3.6" fill="${col}" fill-opacity=".8" stroke="#fff" stroke-width=".8"/>`; }).join('')}</svg>`;
 }
 
+const typeFR = t => t.replace(/\bsong\b/g, 'chant').replace(/\bcalls?\b/g, 'cri').replace(/\bflight\b/g, 'en vol').replace(/\bnocturnal\b/g, 'nocturne').replace(/\balarm\b/g, 'alarme').replace(/\bdawn\b/g, 'aube').replace(/\bduet\b/g, 'duo');
 /* ================= audio ================= */
 let AUDIO = null, AUDIO_BTN = null;
 function stopAudio() { if (AUDIO) { AUDIO.pause(); AUDIO = null; } if (AUDIO_BTN) { AUDIO_BTN.innerHTML = I.play; AUDIO_BTN.classList.remove('playing'); AUDIO_BTN = null; } }

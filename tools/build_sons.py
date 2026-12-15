@@ -47,7 +47,7 @@ def via_xc(nom):
             m = re.match(r'(\d+):(\d+)', x.get('length') or '')
             d = int(m.group(1)) * 60 + int(m.group(2)) if m else 0
             cands.append(dict(url=x.get('file'), by=x.get('rec'), lic=lic(x.get('lic')), xc=x.get('id'), type=x.get('type', ''),
-                              pays=PAYS_XC.get(x.get('cnt'), x.get('cnt', '')[:2]), dur=d, q=x.get('q', ''),
+                              pays=PAYS_XC.get(x.get('cnt'), x.get('cnt', '')), dur=d, q=x.get('q', ''),
                               an=int((x.get('date') or '0')[:4] or 0)))
         if int(j.get('numPages') or 1) <= page: break
     return cands
