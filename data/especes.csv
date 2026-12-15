@@ -326,7 +326,7 @@ neochen-jubata,oiseaux,,Neochen jubata,Ouette de l'Orénoque,,,,,,,,,,,,,,,,,,,,
 cairina-moschata,oiseaux,,Cairina moschata,Canard musqué,,,,85 cm,,,,,,,,,,,,,,,,,,,,Liste Faune-Guyane ; Oiseaux de Guyane (Naturathèque)
 sarkidiornis-melanotos,oiseaux,,Sarkidiornis melanotos,Canard à bosse,,,,76 cm,,,,,,,,,,,,,,,,,,,,Liste Faune-Guyane ; Oiseaux de Guyane (Naturathèque)
 mareca-americana,oiseaux,,Mareca americana,Canard d’Amérique,,,,42 cm,,,,,,,,,,,,,,,,,,,,Liste Faune-Guyane ; Oiseaux de Guyane (Naturathèque)
-anas-carolinensis,oiseaux,,Anas carolinensis,Sarcelle à ailes vertes,,,,35 cm,,,,,,,,,,,,,,,,,,,,Liste Faune-Guyane ; Oiseaux de Guyane (Naturathèque)
+anas-carolinensis,oiseaux,,Anas carolinensis,Sarcelle à ailes vertes,,Anas crecca,,35 cm,,,,,,,,,,,,,,,,,,,,Liste Faune-Guyane ; Oiseaux de Guyane (Naturathèque)
 anas-acuta,oiseaux,,Anas acuta,Canard pilet,,,,,,,,,,,,,,,,,,,,,,,,Liste Faune-Guyane ; Oiseaux de Guyane (Naturathèque)
 anas-bahamensis,oiseaux,,Anas bahamensis,Canard des Bahamas,,,,48 cm,,,,,,,,,,,,,,,,,,,,Liste Faune-Guyane ; Oiseaux de Guyane (Naturathèque)
 spatula-discors,oiseaux,,Spatula discors,Sarcelle à ailes bleues,,,,42 cm,,,,,,,,,,,,,,,,,,,,Liste Faune-Guyane ; Oiseaux de Guyane (Naturathèque)
@@ -546,7 +546,7 @@ sterna-paradisaea,oiseaux,,Sterna paradisaea,Sterne arctique,,,,33/39 cm · enve
 thalasseus-elegans,oiseaux,,Thalasseus elegans,Sterne élégante,,,,40/43 cm · envergure 100/110 cm,,,,,,,,,,,,,,,,,,,,Liste Faune-Guyane ; Oiseaux de Guyane (Naturathèque)
 thalasseus-sandvicensis,oiseaux,,Thalasseus sandvicensis,Sterne caugek,,,,,,,,,,,,,,,,,,,,,,,,Liste Faune-Guyane ; Oiseaux de Guyane (Naturathèque)
 thalasseus-acuflavidus,oiseaux,,Thalasseus acuflavidus,Sterne de Cabot,,,,,,,,,,,,,,,,,,,,,,,,Liste Faune-Guyane ; Oiseaux de Guyane (Naturathèque)
-thalasseus-eurygnathus,oiseaux,,Thalasseus eurygnathus,Sterne de Cayenne,,,,,,,,,,,,,,,,,,,,,,,,Liste Faune-Guyane ; Oiseaux de Guyane (Naturathèque)
+thalasseus-eurygnathus,oiseaux,,Thalasseus eurygnathus,Sterne de Cayenne,,Thalasseus sandvicensis,,,,,,,,,,,,,,,,,,,,,,Liste Faune-Guyane ; Oiseaux de Guyane (Naturathèque)
 thalasseus-maximus,oiseaux,,Thalasseus maximus,Sterne royale,,,,42/49 cm · envergure 86/92 cm,,,,,,,,,,,,,,,,,,,,Liste Faune-Guyane ; Oiseaux de Guyane (Naturathèque)
 rynchops-niger,oiseaux,,Rynchops niger,Bec-en-ciseaux noir,,,,41/46 cm,,,,,,,,,,,,,,,,,,,,Liste Faune-Guyane ; Oiseaux de Guyane (Naturathèque)
 columbina-passerina,oiseaux,,Columbina passerina,Colombe à queue noire,,,,15 cm,,,,,,,,,,,,,,,,,,,,Liste Faune-Guyane ; Oiseaux de Guyane (Naturathèque)
@@ -885,7 +885,7 @@ myiodynastes-maculatus,oiseaux,,Myiodynastes maculatus,Tyran audacieux,,,,19/21 
 megarynchus-pitangua,oiseaux,,Megarynchus pitangua,Tyran pitangua,,,,23 cm,,,,,,,,,,,,,,,,,,,,Liste Faune-Guyane ; Oiseaux de Guyane (Naturathèque)
 tyrannopsis-sulphurea,oiseaux,,Tyrannopsis sulphurea,Tyran des palmiers,,,,,,,,,,,,,,,,,,,,,,,,Liste Faune-Guyane ; Oiseaux de Guyane (Naturathèque)
 empidonomus-varius,oiseaux,,Empidonomus varius,Tyran tacheté,,,,,,,,,,,,,,,,,,,,,,,,Liste Faune-Guyane ; Oiseaux de Guyane (Naturathèque)
-empidonomus-aurantioatrocristatus,oiseaux,,Empidonomus aurantioatrocristatus,Tyran oriflamme,,,,18 cm,,,,,,,,,,,,,,,,,,,,Liste Faune-Guyane ; Oiseaux de Guyane (Naturathèque)
+empidonomus-aurantioatrocristatus,oiseaux,,Empidonomus aurantioatrocristatus,Tyran oriflamme,,Griseotyrannus aurantioatrocristatus,,18 cm,,,,,,,,,,,,,,,,,,,,Liste Faune-Guyane ; Oiseaux de Guyane (Naturathèque)
 tyrannus-albogularis,oiseaux,,Tyrannus albogularis,Tyran à gorge blanche,,,,,,,,,,,,,,,,,,,,,,,,Liste Faune-Guyane ; Oiseaux de Guyane (Naturathèque)
 tyrannus-melancholicus,oiseaux,,Tyrannus melancholicus,Tyran mélancolique,,,,21.5 cm,,,,,,,,,,,,,,,,,,,,Liste Faune-Guyane ; Oiseaux de Guyane (Naturathèque)
 tyrannus-savana,oiseaux,,Tyrannus savana,Tyran des savanes,,,,28/30 cm,,,,,,,,,,,,,,,,,,,,Liste Faune-Guyane ; Oiseaux de Guyane (Naturathèque)
@@ -1141,7 +1141,7 @@ pecari-tajacu,mammiferes,,Pecari tajacu,Pécari à collier,,,,,,,,,,,,,,,,,,,,,,
 tayassu-pecari,mammiferes,,Tayassu pecari,Pécari à lèvres blanches,,,,,,,,,,,,,,,,,,,,,,,,Liste Faune-Guyane ; Mammifères des forêts de Guyane (PAG) ; Marsupiaux et rongeurs de Guyane
 mazama-americana,mammiferes,,Mazama americana,Daguet rouge,,,,,,,,,,,,,,,,,,,,,,,,Liste Faune-Guyane ; Mammifères des forêts de Guyane (PAG) ; Marsupiaux et rongeurs de Guyane
 passalites-nemorivagus,mammiferes,,Passalites nemorivagus,"Daguet gris, Cariacou",,,,,,,,,,,,,,,,,,,,,,,,Liste Faune-Guyane ; Mammifères des forêts de Guyane (PAG) ; Marsupiaux et rongeurs de Guyane
-odocoileus-cariacou,mammiferes,,Odocoileus cariacou,Biche des palétuviers,,,,,,,,,,,,,,,,,,,,,,,,Liste Faune-Guyane ; Mammifères des forêts de Guyane (PAG) ; Marsupiaux et rongeurs de Guyane
+odocoileus-cariacou,mammiferes,,Odocoileus cariacou,Biche des palétuviers,,Odocoileus virginianus,,,,,,,,,,,,,,,,,,,,,,Liste Faune-Guyane ; Mammifères des forêts de Guyane (PAG) ; Marsupiaux et rongeurs de Guyane
 sciurillus-pusillus,mammiferes,,Sciurillus pusillus,Ecureuil nain,,,,,,,,,,,,,,,,,,,,,,,,Liste Faune-Guyane ; Mammifères des forêts de Guyane (PAG) ; Marsupiaux et rongeurs de Guyane
 guerlinguetus-aestuans,mammiferes,,Guerlinguetus aestuans,Ecureuil des Guyanes,,,,,,,,,,,,,,,,,,,,,,,,Liste Faune-Guyane ; Mammifères des forêts de Guyane (PAG) ; Marsupiaux et rongeurs de Guyane
 euryoryzomys-macconnelli,mammiferes,,Euryoryzomys macconnelli,Souris terrestre de MacConnell,,,,,,,,,,,,,,,,,,,,,,,,Liste Faune-Guyane ; Mammifères des forêts de Guyane (PAG) ; Marsupiaux et rongeurs de Guyane
