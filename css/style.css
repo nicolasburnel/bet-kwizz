@@ -5,6 +5,8 @@
 @font-face{font-family:Nunito;font-weight:600;font-style:italic;font-display:swap;src:url(../assets/fonts/nunito-latin-600-italic.woff2) format('woff2')}
 @font-face{font-family:Nunito;font-weight:700;font-display:swap;src:url(../assets/fonts/nunito-latin-700-normal.woff2) format('woff2')}
 @font-face{font-family:Nunito;font-weight:800;font-display:swap;src:url(../assets/fonts/nunito-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:700;font-style:italic;font-display:swap;src:url(../assets/fonts/nunito-latin-700-italic.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:800;font-style:italic;font-display:swap;src:url(../assets/fonts/nunito-latin-800-italic.woff2) format('woff2')}
 @font-face{font-family:BC;font-weight:600;font-display:swap;src:url(../assets/fonts/barlow-condensed-latin-600-normal.woff2) format('woff2')}
 @font-face{font-family:BC;font-weight:700;font-display:swap;src:url(../assets/fonts/barlow-condensed-latin-700-normal.woff2) format('woff2')}
 
@@ -84,10 +86,10 @@ main{max-width:980px;margin:0 auto;padding:16px 14px 96px}
 .gcard .bar{height:5px;border-radius:9px;background:rgba(255,255,255,.3);margin-top:7px;overflow:hidden}
 .gcard .bar i{display:block;height:100%;background:var(--lime);border-radius:9px}
 
-.mini-carte{display:flex;gap:14px;align-items:center;background:var(--canopee);color:#fff;border-radius:var(--r);padding:12px 14px;box-shadow:var(--ombre);text-decoration:none}
-.mini-carte svg{width:82px;height:100px;flex:none}
-.mini-carte b{font-family:BC;font-size:22px;text-transform:uppercase}
-.mini-carte p{margin:3px 0 0;font-size:13.5px;opacity:.9}
+/*x*/.mini-carte-old{display:flex;gap:14px;align-items:center;background:var(--canopee);color:#fff;border-radius:var(--r);padding:12px 14px;box-shadow:var(--ombre);text-decoration:none}
+/*x*/.mini-carte-old svg{width:82px;height:100px;flex:none}
+/*x*/.mini-carte-old b{font-family:BC;font-size:22px;text-transform:uppercase}
+/*x*/.mini-carte-old p{margin:3px 0 0;font-size:13.5px;opacity:.9}
 
 /* ---------- page groupe ---------- */
 .ghead{border-radius:22px;overflow:hidden;position:relative;color:#fff;padding:18px;min-height:150px;display:flex;flex-direction:column;justify-content:flex-end;background:var(--c);box-shadow:var(--ombre);isolation:isolate}
@@ -215,29 +217,6 @@ ul.crit li{margin:3px 0}
 .unlock{margin-top:14px;background:var(--canopee);color:#fff;border-radius:16px;padding:14px;text-align:left;display:flex;gap:12px;align-items:center}
 .unlock b{font-family:BC;font-size:20px;text-transform:uppercase;color:var(--lime)}
 
-/* ---------- carte ---------- */
-.carte-wrap{background:radial-gradient(circle at 50% 30%,#1d6a4a,#0b2e22 75%);border-radius:24px;padding:14px;box-shadow:var(--ombre);position:relative}
-.carte-wrap svg{width:100%;max-height:72vh;display:block}
-.tile{transition:opacity .8s}
-.tile.fog{fill:#0b2a1f;stroke:#123d2d;stroke-width:.6}
-.tile.open{fill:transparent;stroke:rgba(155,209,74,.25);stroke-width:.4}
-.tile.next{fill:#0b2a1f;stroke:var(--toucan);stroke-width:1.2;animation:blink 1.6s infinite}
-@keyframes blink{50%{stroke-opacity:.3}}
-.pin{cursor:pointer}
-.pin circle{fill:var(--toucan);stroke:#fff;stroke-width:1.4}
-.pin text{font-family:BC;font-weight:700;font-size:8.5px;fill:#fff;paint-order:stroke;stroke:#0b2a1f;stroke-width:2.4px}
-.pin.lock circle{fill:#3b5c4d;stroke:#8aa99a}
-.carte-info{display:flex;gap:12px;align-items:center;margin-top:12px;color:#fff}
-.carte-info .prog{flex:1;height:12px;background:rgba(255,255,255,.15);border-radius:9px;overflow:hidden}
-.carte-info .prog i{display:block;height:100%;background:linear-gradient(90deg,var(--lime),var(--toucan));border-radius:9px}
-.lieu-card{margin-top:12px;background:var(--creme);border-radius:16px;padding:14px;border-left:6px solid var(--toucan)}
-.lieu-card b{font-family:BC;font-size:22px;text-transform:uppercase;color:var(--canopee)}
-.lieux{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
-.lieu{background:#fff;border-radius:12px;padding:10px 12px;border:1px solid var(--ligne);text-align:left}
-.lieu b{display:block;font-weight:800}
-.lieu small{color:var(--gris);font-weight:600}
-.lieu.lock{opacity:.55}
-
 /* ---------- carnet & guides ---------- */
 .cstats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:9px}
 .cstat{background:#fff;border-radius:14px;padding:12px;border-left:6px solid var(--c);box-shadow:var(--ombre);text-align:left}
@@ -258,3 +237,25 @@ ul.crit li{margin:3px 0}
 .switch{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;margin-top:10px}
 .switch input{width:20px;height:20px;accent-color:var(--feuille)}
 img:not([src]),img[src=""]{visibility:hidden}
+
+.sp .t .sub{display:block;font-size:11.5px;color:var(--gris);line-height:1.15;margin-top:2px;font-weight:600}
+.sp b i{font-style:italic}
+.choice b{font-weight:800;font-size:15.5px}
+.choice .sub{font-weight:600;font-size:13px;color:var(--gris)}
+.choice.ok .sub,.choice.ko .sub{color:rgba(255,255,255,.85)}
+.fiche h1.lat{text-transform:none;font-family:Nunito,sans-serif;font-weight:800;font-size:30px;letter-spacing:0}
+.fiche .sci{font-style:normal}
+.qname{text-transform:none;font-family:Nunito,sans-serif;font-weight:800}
+.qsub{text-transform:none;font-family:Nunito,sans-serif;font-weight:600;font-size:15px;color:var(--gris)}
+.swap{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:9px 14px;border-radius:12px;background:#fff;border:2px solid var(--ligne);font-weight:800;color:var(--canopee);font-size:14px}
+.swap svg{width:18px;height:18px}
+.swap.over{position:absolute;right:10px;top:10px;margin:0;background:rgba(0,0,0,.55);border:0;color:#fff;padding:8px 12px}
+.defi.multi{margin-top:10px;border-color:var(--feuille);text-decoration:none;color:inherit}
+.defi.multi .ic{background:var(--feuille)}
+.defi.multi b{color:var(--canopee)}
+.defi.multi .go{color:var(--feuille)}
+.cta.alt{background:#fff;color:var(--canopee);box-shadow:none;border:2px solid var(--ligne);font-size:20px;margin-top:10px;text-decoration:none}
+#gsel .chip.on{background:var(--c);border-color:var(--c)}
+.choice b i{font-weight:800;font-size:inherit;color:inherit}
+.sp b i{display:inline;font-size:inherit;color:inherit;margin:0;font-weight:800}
+.pchoice .lab i{color:#fff}

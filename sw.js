@@ -1,10 +1,10 @@
 // Bèt Kwizz — hors connexion. Augmenter VERSION à chaque modification du code.
-const VERSION = 'bet-app-v3';
+const VERSION = 'bet-app-v4';
 const MEDIA = 'bet-media-v1';
 const SHELL = ['./', 'index.html', 'css/style.css', 'js/app.js', 'data/especes.csv', 'data/carte.json', 'manifest.webmanifest',
   'assets/icon-192.png', 'assets/logo-blanc.svg',
   'assets/fonts/nunito-latin-400-normal.woff2', 'assets/fonts/nunito-latin-600-normal.woff2', 'assets/fonts/nunito-latin-700-normal.woff2',
-  'assets/fonts/nunito-latin-800-normal.woff2', 'assets/fonts/barlow-condensed-latin-700-normal.woff2'];
+  'assets/fonts/nunito-latin-800-normal.woff2', 'assets/fonts/nunito-latin-800-italic.woff2', 'assets/fonts/barlow-condensed-latin-700-normal.woff2'];
 const MEDIA_HOST = /inaturalist-open-data\.s3\.amazonaws\.com|static\.inaturalist\.org|xeno-canto\.org|nicolasburnel\.github\.io\/(krapo|skwamat)/;
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {
