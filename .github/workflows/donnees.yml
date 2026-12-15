@@ -1,0 +1,60 @@
+name: Données (iNaturalist + xeno-canto)
+on:
+  workflow_dispatch:
+    inputs:
+      groupes:
+        description: "Groupes iNat à reconstruire (vide = tous), ex. : oiseaux araignees"
+        required: false
+        default: ""
+      sons:
+        description: "Reconstruire aussi les chants d'oiseaux (oui/non)"
+        required: false
+        default: "oui"
+  schedule:
+    - cron: '23 3 2 * *'
+  push:
+    branches: [main, bet-build]
+    paths: ['data/especes.csv', 'tools/build_inat.py', 'tools/build_sons.py', '.github/workflows/donnees.yml']
+permissions:
+  contents: write
+concurrency: { group: donnees, cancel-in-progress: false }
+jobs:
+  inat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: python tools/build_inat.py ${{ github.event.inputs.groupes }}
+      - uses: actions/upload-artifact@v4
+        with: { name: inat, path: data/g/ }
+  sons:
+    if: github.event.inputs.sons != 'non'
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: python tools/build_sons.py
+        env: { XC_KEY: '${{ secrets.XC_KEY }}' }
+      - uses: actions/upload-artifact@v4
+        with: { name: sons, path: data/g/sons-oiseaux.json }
+  commit:
+    needs: [inat, sons]
+    if: always() && needs.inat.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: inat, path: data/g/ }
+      - uses: actions/download-artifact@v4
+        if: needs.sons.result == 'success'
+        with: { name: sons, path: data/g/ }
+      - run: |
+          git config user.name "bet-kwizz-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/g
+          git diff --cached --quiet || git commit -m "Données iNaturalist / xeno-canto mises à jour"
+          git pull --rebase && git push
