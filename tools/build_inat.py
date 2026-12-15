@@ -15,7 +15,7 @@ API = 'https://api.inaturalist.org/v1'
 OK = {'cc0', 'cc-by', 'cc-by-nc', 'cc-by-sa', 'cc-by-nc-sa'}
 GUYANE, AMSUD = 6949, 97389
 ICON = {'oiseaux': 'Aves', 'mammiferes': 'Mammalia', 'chiropteres': 'Mammalia', 'araignees': 'Arachnida',
-        'amphibiens': 'Amphibia', 'reptiles': 'Reptilia'}
+        'amphibiens': 'Amphibia', 'reptiles': 'Reptilia', 'scorpions': 'Arachnida', 'membracides': 'Insecta'}
 
 def get(path, **q):
     url = f'{API}/{path}' + ('?' + urllib.parse.urlencode(q) if q else '')
