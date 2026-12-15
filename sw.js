@@ -1,5 +1,5 @@
 // Bèt Kwizz — hors connexion. Augmenter VERSION à chaque modification du code.
-const VERSION = 'bet-app-v2';
+const VERSION = 'bet-app-v3';
 const MEDIA = 'bet-media-v1';
 const SHELL = ['./', 'index.html', 'css/style.css', 'js/app.js', 'data/especes.csv', 'data/carte.json', 'manifest.webmanifest',
   'assets/icon-192.png', 'assets/logo-blanc.svg',

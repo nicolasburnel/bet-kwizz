@@ -335,7 +335,7 @@ function pageFiche(id) {
   loadGroup(s.g).then(() => {
     galIdx = 0;
     const tags = [];
-    if (s.sub) tags.push(`<span class="tag c">${esc(s.sub)}</span>`);
+    if (s.sub && s.sub !== s.fam) tags.push(`<span class="tag c">${esc(s.sub)}</span>`);
     if (s.fam) tags.push(`<span class="tag">${esc(s.fam)}</span>`);
     if (s.exo) tags.push(`<span class="tag warn">Espèce introduite</span>`);
     if (s.uicn && STAT.uicn[s.uicn]) tags.push(`<span class="tag ${STAT.uicn[s.uicn][1]}">UICN Guyane : ${STAT.uicn[s.uicn][0]}</span>`);
@@ -362,8 +362,8 @@ function pageFiche(id) {
       ${kv.length ? `<div class="panel"><h3>En bref</h3><dl class="kv">${kv.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div>` : ''}
       ${s.crit.length ? `<div class="panel"><h3>Critères d'identification</h3><ul class="crit">${s.crit.map(c => `<li>${esc(c)}</li>`).join('')}</ul></div>` : ''}
       ${confs.length ? `<div class="panel"><h3>Confusions possibles</h3><p style="margin:0">${confs.join(', ')}</p></div>` : ''}
-      ${s.infos ? `<div class="panel"><h3>À savoir</h3><p class="wiki" style="margin:0">${esc(s.infos)}</p></div>` : ''}
-      ${s.d && s.d.w ? `<div class="panel"><h3>Wikipédia</h3><p class="wiki" style="margin:0">${esc(s.d.w)}${s.d.w.length >= 418 ? '…' : ''}</p><p class="src">Résumé Wikipédia (CC BY-SA) via iNaturalist.</p></div>` : ''}
+      ${s.infos ? `<div class="panel"><h3>${s.sg === 'Micrathena & Gasteracantha' ? 'Description (femelle)' : 'À savoir'}</h3><p class="wiki" style="margin:0">${esc(s.infos)}</p></div>` : ''}
+      ${s.d && s.d.w && s.d.w.length > 90 ? `<div class="panel"><h3>Wikipédia</h3><p class="wiki" style="margin:0">${esc(s.d.w)}${s.d.w.length >= 418 ? '…' : ''}</p><p class="src">Résumé Wikipédia (CC BY-SA) via iNaturalist.</p></div>` : ''}
       ${s.d && s.d.pt.length ? `<div class="panel mapbox"><h3>Observations en Guyane</h3>${distMap(s.d.pt, g.c)}<p class="note" style="text-align:center">Localités des observations iNaturalist de qualité recherche (positions non masquées).</p></div>` : (s.carte ? `<div class="panel mapbox"><h3>Répartition</h3><img src="${esc(s.carte)}" alt="" style="max-width:300px;width:100%;margin:0 auto"></div>` : '')}
       <div class="panel" style="font-size:13.5px">${s.d ? `<a href="https://www.inaturalist.org/taxa/${s.d.t}" target="_blank" rel="noopener">Voir sur iNaturalist ${I.ext}</a>` : ''}
         <p class="src">Sources : ${esc(s.source)}${s.d ? ' ; photos iNaturalist (licences libres, auteurs cités)' : ''}.</p></div>
@@ -426,8 +426,10 @@ function chooseTarget() {
   return cand[cand.length - 1];
 }
 function distractors(t, pool) {
-  const base = (Q.defi ? SP.filter(s => s.g === t.g && s.quizPh.length) : pool).filter(s => s.id !== t.id && nameOf(s) !== nameOf(t));
+  let base = (Q.defi ? SP.filter(s => s.g === t.g && s.quizPh.length) : pool).filter(s => s.id !== t.id && nameOf(s) !== nameOf(t));
   let out = [];
+  const sameSub = base.filter(s => s.sub && s.sub === t.sub);
+  if (sameSub.length >= 3 && (t.g === 'araignees' || t.g === 'reptiles' || Math.random() < .6)) base = sameSub;
   if (Q.expert || Q.defi) {
     const sameGen = base.filter(s => s.nom.split(' ')[0] === t.nom.split(' ')[0]);
     const sameFam = base.filter(s => s.fam && s.fam === t.fam);
