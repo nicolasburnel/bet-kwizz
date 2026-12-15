@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       groupes:
-        description: "Groupes iNat à reconstruire (vide = tous), ex. : oiseaux araignees"
+        description: "Groupes iNat à reconstruire (vide = tous, aucun = sauter iNat), ex. : oiseaux araignees"
         required: false
         default: ""
       sons:
@@ -13,13 +13,14 @@ on:
   schedule:
     - cron: '23 3 2 * *'
   push:
-    branches: [main, bet-build]
+    branches: [main]
     paths: ['data/especes.csv', 'tools/build_inat.py', 'tools/build_sons.py', '.github/workflows/donnees.yml']
 permissions:
   contents: write
 concurrency: { group: donnees, cancel-in-progress: false }
 jobs:
   inat:
+    if: github.event.inputs.groupes != 'aucun'
     runs-on: ubuntu-latest
     timeout-minutes: 340
     steps:
@@ -43,11 +44,12 @@ jobs:
         with: { name: sons, path: data/g/sons-oiseaux.json }
   commit:
     needs: [inat, sons]
-    if: always() && needs.inat.result == 'success'
+    if: always() && (needs.inat.result == 'success' || needs.sons.result == 'success')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
+        if: needs.inat.result == 'success'
         with: { name: inat, path: data/g/ }
       - uses: actions/download-artifact@v4
         if: needs.sons.result == 'success'
