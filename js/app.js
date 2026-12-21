@@ -60,9 +60,9 @@ const GROUPS = [
   { id: 'reptiles', nom: 'Reptiles', c: '#8a5a2b', emb: 'corallus-caninus', desc: 'Serpents, lézards, tortues, caïmans' },
   { id: 'oiseaux', nom: 'Oiseaux', c: '#e07b16', emb: 'rupicola-rupicola', desc: 'Photos et chants xeno-canto' },
   { id: 'mammiferes', nom: 'Mammifères', c: '#b5482f', emb: 'panthera-onca', desc: 'Mammifères terrestres non volants' },
-  { id: 'chiropteres', nom: 'Chauves-souris', c: '#574a8f', emb: 'vampyrum-spectrum', desc: 'Les 110 chiroptères de Guyane' },
+  { id: 'chiropteres', nom: 'Chauves-souris', c: '#574a8f', emb: 'vampyrum-spectrum', desc: 'Chiroptères de Guyane' },
   { id: 'araignees', nom: 'Araignées', c: '#b08214', emb: 'epicadus', img: { u: 'https://inaturalist-open-data.s3.amazonaws.com/photos/116947085/medium.jpeg', by: 'Jean Martins', lic: 'cc-by', sp: 'Epicadus heterogaster', pos: '50% 45%' }, desc: 'Micrathena, salticides, mygales et genres' },
-  { id: 'scorpions', nom: 'Scorpions', c: '#7b3f2a', emb: 'tityus-obscurus', img: { u: 'https://inaturalist-open-data.s3.amazonaws.com/photos/622708119/medium.jpg', by: 'lucymrm', lic: 'cc-by-nc', sp: 'Tityus obscurus', pos: '50% 50%' }, desc: 'Les 30 scorpions de Guyane' },
+  { id: 'scorpions', nom: 'Scorpions', c: '#7b3f2a', emb: 'tityus-obscurus', img: { u: 'https://inaturalist-open-data.s3.amazonaws.com/photos/622708119/medium.jpg', by: 'lucymrm', lic: 'cc-by-nc', sp: 'Tityus obscurus', pos: '50% 50%' }, desc: 'Scorpions de Guyane (Ythier 2018)' },
   { id: 'membracides', nom: 'Membracides', c: '#5f8a1c', emb: 'bocydium-globulare', img: { u: 'https://inaturalist-open-data.s3.amazonaws.com/photos/618966219/medium.jpg', by: 'sinnacomb', lic: 'cc-by-nc', sp: 'Bocydium globulare', pos: '50% 40%' }, desc: 'Les « casques » de Guyane' },
   { id: 'mantes', nom: 'Mantes', c: '#3d8b5a', desc: 'Espèces observées en Guyane (iNaturalist)' },
   { id: 'phasmes', nom: 'Phasmes', c: '#6b6f2a', desc: 'Espèces observées en Guyane (iNaturalist)' },
@@ -135,7 +135,7 @@ const PAYS = { GF: 'Guyane', SR: 'Suriname', GY: 'Guyana', BR: 'Brésil', VE: 'V
 const LICS = { 'cc0': 'CC0', 'cc-by': 'CC BY', 'cc-by-nc': 'CC BY-NC', 'cc-by-sa': 'CC BY-SA', 'cc-by-nc-sa': 'CC BY-NC-SA' };
 
 async function loadBase() {
-  const [csv, carte] = await Promise.all([fetch('data/especes.csv').then(r => r.text()), fetch('data/carte.json').then(r => r.json())]);
+  const [csv, carte, avecPhoto] = await Promise.all([fetch('data/especes.csv').then(r => r.text()), fetch('data/carte.json').then(r => r.json()), fetch('data/g/_photos.json').then(r => r.ok ? r.json() : null).catch(() => null)]);
   CARTE = carte;
   SP = parseCSV(csv).map(r => ({
     id: r.id, g: r.groupe, sg: r.sous_groupe, nom: r.nom, vern: r.vern, fam: r.famille, alt: r.alt, taille: r.taille, habitat: r.habitat, alim: r.alimentation,
@@ -144,6 +144,8 @@ async function loadBase() {
     loc: list(r.photos_locales).map(x => { const [u, lab] = x.split('~'); return { u, by: lab && lab.startsWith('©') ? lab : (r.credit_local || guideCredit(r)), lab: lab && !lab.startsWith('©') ? lab : '', local: true }; }),
     noinat: r.noinat === 'oui', confTxt: r.conf_txt || '',
   }));
+  // on retire les espèces sans aucune photo (ni iNaturalist, ni guide)
+  if (avecPhoto) { const ok = new Set(avecPhoto); SP = SP.filter(s => s.loc.length || ok.has(s.id)); }
   for (const s of SP) BY[s.id] = s;
 }
 function guideCredit(r) { const m = /photos : (.*)$/.exec(r.source || ''); return m ? '© ' + m[1] + ' (guide Micrathena de Guyane)' : r.source; }
@@ -164,8 +166,8 @@ function enrich(s, d) {
   s.d = d || null;
   if (d) { s.fam ||= d.f || ''; s.ordre = d.o || ''; s.sordre = d.so || ''; const arthro = ['araignees', 'scorpions', 'membracides', 'mantes', 'phasmes', 'orthopteres'].includes(s.g); if (!s.vern && d.v && !arthro) s.vern = d.v; if (!s.vern && d.v && arthro) s.vernInat = d.v; }
   const toP = (x, pres) => pres
-    ? { u: inatImg(x[0], x[1]), sm: inatImg(x[0], x[1], 'small'), by: x[2], lic: x[3], link: x[4] ? 'https://www.inaturalist.org/observations/' + x[4] : '' }
-    : { u: inatImg(x[0], x[1]), sm: inatImg(x[0], x[1], 'small'), by: x[3], lic: x[4], link: 'https://www.inaturalist.org/observations/' + x[2], horsGF: x[5] !== undefined };
+    ? { u: inatImg(x[0], x[1]), sm: inatImg(x[0], x[1], 'small'), by: cleanBy(x[2]), lic: x[3], link: x[4] ? 'https://www.inaturalist.org/observations/' + x[4] : '' }
+    : { u: inatImg(x[0], x[1]), sm: inatImg(x[0], x[1], 'small'), by: cleanBy(x[3]), lic: x[4], link: 'https://www.inaturalist.org/observations/' + x[2], horsGF: x[5] !== undefined };
   const loc = s.loc.map(p => ({ ...p, sm: p.u }));
   s.pres = s.noinat ? loc : [...loc, ...(d ? d.ph.map(x => toP(x, true)) : [])];
   s.quizPh = s.noinat ? loc : [...loc, ...(d ? d.q.map(x => toP(x, false)) : [])];
@@ -185,6 +187,17 @@ function subOf(s) {
   if (s.g === 'orthopteres') return s.sordre === 'Caelifera' ? 'Criquets (Caelifera)' : s.sordre === 'Ensifera' ? 'Sauterelles & grillons (Ensifera)' : '';
   return '';
 }
+// bandeau d'une page de groupe : une rangée de belles photos (photos par défaut iNat des espèces les plus observées)
+function bannerPhotos(g, n = 6) {
+  const out = [], seen = new Set();
+  const gi = g.img; if (gi) { out.push({ u: gi.u, pos: gi.pos }); }
+  const sps = SP.filter(s => s.g === g.id && s.d && s.d.ph.length && s.id !== g.emb).sort((a, b) => b.nObs - a.nObs);
+  for (const s of sps) {
+    const x = s.d.ph[0]; if (seen.has(s.fam) && sps.length > 20) continue; seen.add(s.fam);
+    out.push({ u: inatImg(x[0], x[1]), sp: s.nom }); if (out.length >= n) break;
+  }
+  return out;
+}
 // photo de présentation d'un groupe : photo choisie, sinon l'espèce emblème, sinon l'espèce la plus observée
 function groupImg(g) {
   if (g.img) return g.img;
@@ -198,6 +211,7 @@ const latinFirst = s => s.g !== 'oiseaux';
 function names(s) { return latinFirst(s) ? { main: `<i>${esc(sciOf(s))}</i>`, sub: s.vern ? esc(s.vern) : '' } : { main: esc(s.vern || s.nom), sub: s.vern ? `<i>${esc(s.nom)}</i>` : '' }; }
 const sciOf = s => s.nom + (s.nom.split(' ').length === 1 ? ' (genre)' : '');
 const photoOf = (s, sm) => { const p = s.pres[0] || s.quizPh[0]; return p ? (sm ? p.sm : p.u) : ''; };
+const cleanBy = a => String(a || '').replace(/,?\s*((certains|tous) droits réservés|aucun droit réservé|some rights reserved|all rights reserved|no rights reserved).*$/i, '').trim();
 const credit = p => p ? (p.local ? esc(p.by) : `${p.link ? `<a href="${p.link}" target="_blank" rel="noopener">` : ''}© ${esc(p.by)}${p.link ? '</a>' : ''}${p.lic ? ' · ' + (LICS[p.lic] || p.lic) : ''}${p.horsGF ? ' · hors Guyane' : ''} · iNaturalist`) : '';
 
 /* ================= rendu général ================= */
@@ -318,7 +332,7 @@ function pageGroupe(gid) {
     QSET = { gs: [gid], subs: new Set(), mode: QSET.gs && QSET.gs.length === 1 && QSET.gs[0] === gid ? QSET.mode : 'photo', fmt: QSET.fmt || 'serie', expert: Store.d.reglages.expert, courantes: Store.d.reglages.courantes, revoir: false, mare: Store.d.reglages.mare || { lvl: 'inter', per: '', amb: '' } };
     const draw = () => { view().innerHTML = `
     <a class="back" href="#/">${I.left.replace('<svg', '<svg width="18" height="18"')} Accueil</a>
-    <section class="ghead" style="--c:${g.c}">${(gi => gi ? `<img src="${gi.u}" alt="" style="object-position:${gi.pos || '50% 50%'}">${gi.by ? `<span class="gcred"><i>${esc(gi.sp)}</i> · © ${esc(gi.by)} · ${LICS[gi.lic] || ''} · iNaturalist</span>` : ''}` : '')(groupImg(g))}<h1>${g.nom}</h1><p>${st.n} espèces · ${st.known} reconnues · ${st.master} maîtrisées</p></section>
+    <section class="ghead strip" style="--c:${g.c}"><div class="gstrip">${bannerPhotos(g).map(p => `<img src="${p.u}" alt="" loading="lazy" style="object-position:${p.pos || '50% 45%'}"${p.sp ? ` title="${esc(p.sp)}"` : ''}>`).join('')}</div><div class="gtxt"><h1>${g.nom}</h1><p>${st.n} espèces · ${st.known} reconnues · ${st.master} maîtrisées</p></div></section>
     <div style="--c:${g.c}">${setupPanel(true)}
       <a class="cta alt" href="#/g/${gid}/liste">Voir les ${st.n} fiches</a>
     </div>`;

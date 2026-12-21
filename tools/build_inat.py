@@ -34,6 +34,7 @@ def clean(a):
     a = re.sub(r'^\(c\)\s*', '', a or '')
     a = re.sub(r',?\s*(some|no) rights reserved.*$', '', a, flags=re.I)
     a = re.sub(r',?\s*uploaded by.*$', '', a, flags=re.I)
+    a = re.sub(r',?\s*(certains|tous) droits réservés.*$|,?\s*aucun droit réservé.*$|,?\s*publiées? par.*$', '', a, flags=re.I)
     return a.strip() or 'iNaturalist'
 
 def ext(url): return (url or '').rsplit('.', 1)[-1].split('?')[0]
@@ -123,3 +124,12 @@ for g in groups:
         print(g, r['nom'], '->', (b or {}).get('t'), len((b or {}).get('q', [])), 'photos', flush=True)
     json.dump(res, open(f'data/g/{g}.json', 'w'), ensure_ascii=False, separators=(',', ':'))
     print('==', g, len(res), 'espèces trouvées sur iNat', flush=True)
+
+# liste des espèces ayant au moins une photo iNat (l'appli masque celles qui n'ont aucune photo)
+import glob
+have = set()
+for f in glob.glob('data/g/*.json'):
+    if f.endswith(('sons-oiseaux.json', '_photos.json')): continue
+    for k, v in json.load(open(f)).items():
+        if v.get('ph') or v.get('q'): have.add(k)
+json.dump(sorted(have), open('data/g/_photos.json', 'w'), separators=(',', ':'))
