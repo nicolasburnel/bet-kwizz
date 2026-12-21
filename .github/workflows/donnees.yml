@@ -27,9 +27,10 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
+      - run: python tools/build_listes.py
       - run: python tools/build_inat.py ${{ github.event.inputs.groupes }}
       - uses: actions/upload-artifact@v4
-        with: { name: inat, path: data/g/ }
+        with: { name: inat, path: data/ }
   sons:
     if: github.event.inputs.sons != 'non'
     runs-on: ubuntu-latest
@@ -50,13 +51,13 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         if: needs.inat.result == 'success'
-        with: { name: inat, path: data/g/ }
+        with: { name: inat, path: data/ }
       - uses: actions/download-artifact@v4
         if: needs.sons.result == 'success'
         with: { name: sons, path: data/g/ }
       - run: |
           git config user.name "bet-kwizz-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add data/g
+          git add data/g data/especes.csv
           git diff --cached --quiet || git commit -m "Données iNaturalist / xeno-canto mises à jour"
           git pull --rebase && git push

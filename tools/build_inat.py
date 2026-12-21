@@ -15,7 +15,8 @@ API = 'https://api.inaturalist.org/v1'
 OK = {'cc0', 'cc-by', 'cc-by-nc', 'cc-by-sa', 'cc-by-nc-sa'}
 GUYANE, AMSUD = 6949, 97389
 ICON = {'oiseaux': 'Aves', 'mammiferes': 'Mammalia', 'chiropteres': 'Mammalia', 'araignees': 'Arachnida',
-        'amphibiens': 'Amphibia', 'reptiles': 'Reptilia', 'scorpions': 'Arachnida', 'membracides': 'Insecta'}
+        'amphibiens': 'Amphibia', 'reptiles': 'Reptilia', 'scorpions': 'Arachnida', 'membracides': 'Insecta',
+        'mantes': 'Insecta', 'phasmes': 'Insecta', 'orthopteres': 'Insecta'}
 
 def get(path, **q):
     url = f'{API}/{path}' + ('?' + urllib.parse.urlencode(q) if q else '')
@@ -69,6 +70,7 @@ def build(r):
             for a in t.get('ancestors') or []:
                 if a.get('rank') == 'family': out['f'] = a['name']
                 if a.get('rank') == 'order': out['o'] = a['name']
+                if a.get('rank') == 'suborder': out['so'] = a['name']
             if t.get('preferred_common_name'): out['v'] = t['preferred_common_name']
             w = re.sub(r'<[^>]+>', '', t.get('wikipedia_summary') or '').strip()
             if w: out['w'] = w[:420]
