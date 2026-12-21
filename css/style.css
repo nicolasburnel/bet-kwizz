@@ -92,7 +92,7 @@ main{max-width:980px;margin:0 auto;padding:16px 14px 96px}
 /*x*/.mini-carte-old p{margin:3px 0 0;font-size:13.5px;opacity:.9}
 
 /* ---------- page groupe ---------- */
-.ghead{border-radius:22px;overflow:hidden;position:relative;color:#fff;padding:18px;min-height:150px;display:flex;flex-direction:column;justify-content:flex-end;background:var(--c);box-shadow:var(--ombre);isolation:isolate}
+.ghead{border-radius:22px;overflow:hidden;position:relative;color:#fff;padding:18px;min-height:190px;display:flex;flex-direction:column;justify-content:flex-end;background:var(--c);box-shadow:var(--ombre);isolation:isolate}
 .ghead img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 .ghead::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.05),color-mix(in srgb,var(--c) 90%,#000))}
 .ghead h1{margin:0;font-size:36px;text-transform:uppercase;line-height:1}
@@ -259,3 +259,33 @@ img:not([src]),img[src=""]{visibility:hidden}
 .choice b i{font-weight:800;font-size:inherit;color:inherit}
 .sp b i{display:inline;font-size:inherit;color:inherit;margin:0;font-weight:800}
 .pchoice .lab i{color:#fff}
+/* cadrage : animal entier visible (amphibiens, membracides) */
+.sp.fit .ph{object-fit:contain;background:#eef3e6}
+.sp.fit.membracides .ph,.pchoice.fit.membracides img{background:#fff}
+.pchoice.fit img{object-fit:contain;background:#eef3e6}
+.fiche.fit .thumbs img{object-fit:contain;background:#eef3e6}
+.fiche.fit.membracides .gal,.fiche.fit.membracides .thumbs img{background:#fff}
+.ghead .gcred{position:absolute;top:8px;right:10px;font-size:10.5px;color:rgba(255,255,255,.85);text-shadow:0 1px 2px #000}
+/* carte iNat */
+.lmap{width:100%;max-width:520px;margin:0 auto}
+.lmap.on{height:360px;border-radius:14px;overflow:hidden;z-index:0}
+.lmap.on svg{display:none}
+/* ambiance mare */
+.qbox.mare p{margin:8px 0 0}
+.mpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin-top:10px}
+.mchip{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--ligne);border-radius:14px;padding:6px;text-align:left;position:relative}
+.mchip img,.mchip .noimg{width:44px;height:44px;border-radius:10px;object-fit:cover;flex:none;background:var(--mousse)}
+.mchip b{display:block;font-size:13px;line-height:1.15}
+.mchip small{display:block;font-size:11.5px;color:var(--gris);font-weight:600;line-height:1.15}
+.mchip .tick{position:absolute;top:4px;right:4px;width:20px;height:20px;border-radius:50%;background:var(--feuille);color:#fff;display:none;place-items:center}
+.mchip .tick svg{width:12px;height:12px}
+.mchip.on{border-color:var(--feuille);background:#eaf5e4}
+.mchip.on .tick{display:grid}
+.mchip.right{border-color:var(--ok);background:#e1f3df}
+.mchip.right .tick{display:grid;background:var(--ok)}
+.mchip.missed{border-color:var(--toucan);background:#fff1d6}
+.mchip.wrong{border-color:var(--ko);background:#fbe2dc}
+.mchip.dim{opacity:.45}
+.mgo{display:flex;align-items:center;justify-content:space-between;margin-top:12px;position:sticky;bottom:72px;background:var(--papier);padding:8px 0}
+.feedback.mid{background:#fff1d6;color:#7a4a00}
+.next[disabled]{opacity:.45}

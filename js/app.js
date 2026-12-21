@@ -49,6 +49,7 @@ const I = {
   series: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1.2" fill="currentColor"/><circle cx="4" cy="12" r="1.2" fill="currentColor"/><circle cx="4" cy="18" r="1.2" fill="currentColor"/></svg>',
   shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M12 8.5c-1.4-1.7-4-.6-3.6 1.4.3 1.6 3.6 3.6 3.6 3.6s3.3-2 3.6-3.6c.4-2-2.2-3.1-3.6-1.4z" fill="currentColor"/></svg>',
   sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>',
+  wave: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2 15c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 3 5 3"/><path d="M2 20c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 3 5 3" opacity=".5"/><circle cx="9" cy="6" r="2.5"/><circle cx="16" cy="5" r="1.6"/></svg>',
   eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
   ext: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="13" height="13"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg>',
 };
@@ -60,9 +61,12 @@ const GROUPS = [
   { id: 'oiseaux', nom: 'Oiseaux', c: '#e07b16', emb: 'rupicola-rupicola', desc: 'Photos et chants xeno-canto' },
   { id: 'mammiferes', nom: 'Mammifères', c: '#b5482f', emb: 'panthera-onca', desc: 'Mammifères terrestres non volants' },
   { id: 'chiropteres', nom: 'Chauves-souris', c: '#574a8f', emb: 'vampyrum-spectrum', desc: 'Les 110 chiroptères de Guyane' },
-  { id: 'araignees', nom: 'Araignées', c: '#b08214', emb: 'micrathena-cyanospina', desc: 'Micrathena, salticides, mygales et genres' },
-  { id: 'scorpions', nom: 'Scorpions', c: '#7b3f2a', emb: 'tityus-obscurus', desc: 'Les 30 scorpions de Guyane' },
-  { id: 'membracides', nom: 'Membracides', c: '#5f8a1c', emb: 'umbonia-spinosa', desc: 'Les « casques » de Guyane' },
+  { id: 'araignees', nom: 'Araignées', c: '#b08214', emb: 'epicadus', img: { u: 'https://inaturalist-open-data.s3.amazonaws.com/photos/116947085/medium.jpeg', by: 'Jean Martins', lic: 'cc-by', sp: 'Epicadus heterogaster', pos: '50% 45%' }, desc: 'Micrathena, salticides, mygales et genres' },
+  { id: 'scorpions', nom: 'Scorpions', c: '#7b3f2a', emb: 'tityus-obscurus', img: { u: 'https://inaturalist-open-data.s3.amazonaws.com/photos/622708119/medium.jpg', by: 'lucymrm', lic: 'cc-by-nc', sp: 'Tityus obscurus', pos: '50% 50%' }, desc: 'Les 30 scorpions de Guyane' },
+  { id: 'membracides', nom: 'Membracides', c: '#5f8a1c', emb: 'bocydium-globulare', img: { u: 'https://inaturalist-open-data.s3.amazonaws.com/photos/618966219/medium.jpg', by: 'sinnacomb', lic: 'cc-by-nc', sp: 'Bocydium globulare', pos: '50% 40%' }, desc: 'Les « casques » de Guyane' },
+  { id: 'mantes', nom: 'Mantes', c: '#3d8b5a', desc: 'Espèces observées en Guyane (iNaturalist)' },
+  { id: 'phasmes', nom: 'Phasmes', c: '#6b6f2a', desc: 'Espèces observées en Guyane (iNaturalist)' },
+  { id: 'orthopteres', nom: 'Orthoptères', c: '#b5651d', desc: 'Sauterelles, grillons et criquets observés en Guyane' },
 ];
 const GBY = Object.fromEntries(GROUPS.map(g => [g.id, g]));
 const ORDRES = { Didelphimorphia: 'Marsupiaux', Rodentia: 'Rongeurs', Primates: 'Singes', Carnivora: 'Carnivores', Pilosa: 'Fourmiliers & paresseux', Cingulata: 'Tatous', Artiodactyla: 'Ongulés', Perissodactyla: 'Ongulés', Passeriformes: 'Passereaux' };
@@ -100,6 +104,11 @@ const GUIDES = [
   { g: 'scorpions', t: 'Scorpions — association Trésor', u: 'https://naturatheque.fr/wp-content/uploads/2026/11/scorpions-asso-tresor.pdf' },
   { g: 'scorpions', t: 'Ythier (2018), synopsis des scorpions de Guyane, ZooKeys 764', u: 'https://doi.org/10.3897/zookeys.764.25108' },
   { g: 'membracides', t: 'Guide illustré des Membracides de Guyane (Lapèze 2021)', u: '' },
+  { g: 'mantes', t: 'Mantes — association Trésor', u: 'https://naturatheque.fr/wp-content/uploads/2026/11/mantes-asso-tresor.pdf' },
+  { g: 'mantes', t: 'Liste iNaturalist des mantes de Guyane', u: 'https://www.inaturalist.org/observations?place_id=6949&taxon_id=48112&view=species' },
+  { g: 'phasmes', t: 'Phasmes — association Trésor', u: 'https://naturatheque.fr/wp-content/uploads/2026/11/phasmes-asso-tresor.pdf' },
+  { g: 'phasmes', t: 'Liste iNaturalist des phasmes de Guyane', u: 'https://www.inaturalist.org/observations?place_id=6949&taxon_id=47198&view=species' },
+  { g: 'orthopteres', t: 'Liste iNaturalist des orthoptères de Guyane', u: 'https://www.inaturalist.org/observations?place_id=6949&taxon_id=47651&view=species' },
   { g: 'araignees', t: 'Petit guide des araignées de Guyane (Remérand 2025)', u: '' },
 ];
 const MYGALES = new Set(['Theraphosidae', 'Actinopodidae', 'Cyrtaucheniidae', 'Dipluridae', 'Halonoproctidae', 'Idiopidae', 'Ischnothelidae', 'Paratropidae', 'Barychelidae', 'Nemesiidae', 'Pycnothelidae', 'Theraphosidae']);
@@ -153,7 +162,7 @@ const loadAll = () => Promise.all(GROUPS.map(g => loadGroup(g.id)));
 
 function enrich(s, d) {
   s.d = d || null;
-  if (d) { s.fam ||= d.f || ''; s.ordre = d.o || ''; const arthro = ['araignees', 'scorpions', 'membracides'].includes(s.g); if (!s.vern && d.v && !arthro) s.vern = d.v; if (!s.vern && d.v && arthro) s.vernInat = d.v; }
+  if (d) { s.fam ||= d.f || ''; s.ordre = d.o || ''; s.sordre = d.so || ''; const arthro = ['araignees', 'scorpions', 'membracides', 'mantes', 'phasmes', 'orthopteres'].includes(s.g); if (!s.vern && d.v && !arthro) s.vern = d.v; if (!s.vern && d.v && arthro) s.vernInat = d.v; }
   const toP = (x, pres) => pres
     ? { u: inatImg(x[0], x[1]), sm: inatImg(x[0], x[1], 'small'), by: x[2], lic: x[3], link: x[4] ? 'https://www.inaturalist.org/observations/' + x[4] : '' }
     : { u: inatImg(x[0], x[1]), sm: inatImg(x[0], x[1], 'small'), by: x[3], lic: x[4], link: 'https://www.inaturalist.org/observations/' + x[2], horsGF: x[5] !== undefined };
@@ -172,8 +181,16 @@ function subOf(s) {
   if (s.g === 'oiseaux') return s.ordre === 'Passeriformes' ? 'Passereaux' : (s.ordre ? 'Non-passereaux' : '');
   if (s.g === 'mammiferes') return ORDRES[s.ordre] || s.ordre || '';
   if (s.g === 'chiropteres' || s.g === 'amphibiens') return s.fam || '';
-  if (s.g === 'scorpions') return s.fam || '';
+  if (s.g === 'scorpions' || s.g === 'mantes' || s.g === 'phasmes') return s.fam || '';
+  if (s.g === 'orthopteres') return s.sordre === 'Caelifera' ? 'Criquets (Caelifera)' : s.sordre === 'Ensifera' ? 'Sauterelles & grillons (Ensifera)' : '';
   return '';
+}
+// photo de présentation d'un groupe : photo choisie, sinon l'espèce emblème, sinon l'espèce la plus observée
+function groupImg(g) {
+  if (g.img) return g.img;
+  let s = g.emb && BY[g.emb];
+  if (!s || !photoOf(s)) s = SP.filter(x => x.g === g.id && photoOf(x)).sort((a, b) => b.nObs - a.nObs)[0];
+  return s ? { u: photoOf(s), pos: '50% 50%' } : null;
 }
 const nameOf = s => s.g === 'oiseaux' ? (s.vern || s.nom) : sciOf(s);
 const latinFirst = s => s.g !== 'oiseaux';
@@ -189,7 +206,7 @@ function setTab(t) { $$('nav.tabs a').forEach(a => a.classList.toggle('on', a.da
 const loadingHTML = (t = 'Chargement…') => `<div class="loading"><div class="spin"></div>${t}</div>`;
 
 function route() {
-  stopAudio();
+  stopAudio(); if (typeof Mix !== 'undefined') Mix.stop(); G = null;
   const h = location.hash.slice(1) || '/';
   const p = h.split('/').filter(Boolean);
   window.scrollTo(0, 0);
@@ -232,7 +249,7 @@ function pageHome() {
       <div class="gin"><b>${g.nom}</b><small>${st.n} espèces · ${st.known} reconnues</small><div class="bar"><i style="width:${st.n ? st.known / st.n * 100 : 0}%"></i></div></div>
     </a>`; }).join('')}</div>`;
   $('#go-defi').onclick = () => dd ? toast('Défi déjà joué aujourd\'hui 🙂') : (location.hash = '#/defi');
-  for (const g of GROUPS) loadGroup(g.id).then(() => { const im = $(`img[data-g="${g.id}"]`); const s = BY[g.emb]; if (im && s) im.src = photoOf(s); });
+  for (const g of GROUPS) { const set = () => { const im = $(`img[data-g="${g.id}"]`), gi = groupImg(g); if (im && gi) { im.src = gi.u; im.style.objectPosition = gi.pos || ''; } }; if (g.img) set(); else loadGroup(g.id).then(set); }
 }
 
 /* ================= configuration d'un quiz (un groupe ou multitaxon) ================= */
@@ -245,14 +262,17 @@ function setupPanel(single) {
   let subList = [];
   if (single) { const subs = {}; for (const s of sps) if (s.sub) subs[s.sub] = (subs[s.sub] || 0) + 1; subList = Object.entries(subs).sort((a, b) => b[1] - a[1]); const myg = subList.find(x => x[0] === 'Mygales'); subList = subList.slice(0, 9); if (myg && !subList.includes(myg)) subList.push(myg); }
   const rev = sps.filter(s => toReview(s.id)).length;
-  return `
+  const modesHTML = `
       <div class="panel"><h3>Mode de jeu</h3>
         <div class="modes" id="modes">
           ${modeBtn('photo', I.photo, 'Photo → nom', 'Reconnais l\'espèce')}
           ${modeBtn('nom', I.grid, 'Nom → photo', 'Trouve la bonne photo')}
           ${hasSon ? modeBtn('chant', I.note, 'Chant', single && gs[0] !== 'oiseaux' ? 'Écoute le chant' : 'Enregistrements xeno-canto') : ''}
+          ${single && gs[0] === 'amphibiens' && AMB && AMB.length ? modeBtn('mare', I.wave, 'Ambiance mare', 'Qui chante dans la mare ?') : ''}
         </div>
-        <h3 style="margin-top:14px">Format</h3>
+`;
+  if (QSET.mode === 'mare') return modesHTML + '</div>' + mareSetupHTML();
+  return modesHTML + `        <h3 style="margin-top:14px">Format</h3>
         <div class="modes" id="fmts">
           ${fmtBtn('serie', I.series, 'Série', '10 questions')}
           ${fmtBtn('serie20', I.series, 'Série longue', '20 questions')}
@@ -269,7 +289,9 @@ function setupPanel(single) {
       </div>
       <button class="cta" id="go">Jouer</button>`;
 }
-function bindSetup() {
+function bindSetup(redraw) {
+  $$('#modes .mode').forEach(b => b.classList.toggle('on', b.dataset.m === QSET.mode));
+  if (QSET.mode === 'mare') { $$('#modes .mode').forEach(b => b.onclick = () => { QSET.mode = b.dataset.m; redraw(); }); bindMare(redraw); return; }
   const upd = () => {
     $$('#modes .mode').forEach(b => b.classList.toggle('on', b.dataset.m === QSET.mode));
     $$('#fmts .mode').forEach(b => b.classList.toggle('on', b.dataset.f === QSET.fmt));
@@ -278,7 +300,7 @@ function bindSetup() {
     $('#pool').textContent = !QSET.gs.length ? 'Choisis au moins un groupe.' : n >= 4 ? `${n} espèces dans le tirage.` : 'Pas assez d\'espèces avec photo ou chant pour ce choix.';
     $('#go').disabled = n < 4;
   };
-  $$('#modes .mode').forEach(b => b.onclick = () => { QSET.mode = b.dataset.m; upd(); });
+  $$('#modes .mode').forEach(b => b.onclick = () => { const was = QSET.mode; QSET.mode = b.dataset.m; if (b.dataset.m === 'mare' || was === 'mare') redraw(); else upd(); });
   $$('#fmts .mode').forEach(b => b.onclick = () => { QSET.fmt = b.dataset.f; upd(); });
   $$('#subs .chip').forEach(b => b.onclick = () => { const s = b.dataset.s; if (!s) QSET.subs.clear(); else QSET.subs.has(s) ? QSET.subs.delete(s) : QSET.subs.add(s); upd(); });
   const c = $('#courantes'); if (c) c.onchange = () => { QSET.courantes = c.checked; Store.d.reglages.courantes = c.checked; Store.save(); upd(); };
@@ -291,16 +313,17 @@ function pageGroupe(gid) {
   const g = GBY[gid]; if (!g) return pageHome();
   setTab('home');
   view().innerHTML = loadingHTML();
-  loadGroup(gid).then(() => {
+  Promise.all([loadGroup(gid), gid === 'amphibiens' ? loadAmb() : null]).then(() => {
     const st = groupStats(gid);
-    QSET = { gs: [gid], subs: new Set(), mode: QSET.gs && QSET.gs.length === 1 && QSET.gs[0] === gid ? QSET.mode : 'photo', fmt: QSET.fmt || 'serie', expert: Store.d.reglages.expert, courantes: Store.d.reglages.courantes, revoir: false };
-    view().innerHTML = `
+    QSET = { gs: [gid], subs: new Set(), mode: QSET.gs && QSET.gs.length === 1 && QSET.gs[0] === gid ? QSET.mode : 'photo', fmt: QSET.fmt || 'serie', expert: Store.d.reglages.expert, courantes: Store.d.reglages.courantes, revoir: false, mare: Store.d.reglages.mare || { lvl: 'inter', per: '', amb: '' } };
+    const draw = () => { view().innerHTML = `
     <a class="back" href="#/">${I.left.replace('<svg', '<svg width="18" height="18"')} Accueil</a>
-    <section class="ghead" style="--c:${g.c}">${photoOf(BY[g.emb]) ? `<img src="${photoOf(BY[g.emb])}" alt="">` : ''}<h1>${g.nom}</h1><p>${st.n} espèces · ${st.known} reconnues · ${st.master} maîtrisées</p></section>
+    <section class="ghead" style="--c:${g.c}">${(gi => gi ? `<img src="${gi.u}" alt="" style="object-position:${gi.pos || '50% 50%'}">${gi.by ? `<span class="gcred"><i>${esc(gi.sp)}</i> · © ${esc(gi.by)} · ${LICS[gi.lic] || ''} · iNaturalist</span>` : ''}` : '')(groupImg(g))}<h1>${g.nom}</h1><p>${st.n} espèces · ${st.known} reconnues · ${st.master} maîtrisées</p></section>
     <div style="--c:${g.c}">${setupPanel(true)}
       <a class="cta alt" href="#/g/${gid}/liste">Voir les ${st.n} fiches</a>
     </div>`;
-    bindSetup();
+    bindSetup(draw); };
+    draw();
   });
 }
 function pageMulti() {
@@ -318,7 +341,7 @@ function pageMulti() {
       $$('#gsel .chip').forEach(b => b.onclick = () => { const g = b.dataset.g; QSET.gs = QSET.gs.includes(g) ? QSET.gs.filter(x => x !== g) : [...QSET.gs, g]; Store.d.reglages.multi = QSET.gs; Store.save(); if (QSET.mode === 'chant' && !SP.some(s => QSET.gs.includes(s.g) && s.sons.length)) QSET.mode = 'photo'; draw(); });
       $('#all').onclick = () => { QSET.gs = GROUPS.map(g => g.id); Store.d.reglages.multi = QSET.gs; Store.save(); draw(); };
       $('#none').onclick = () => { QSET.gs = []; Store.d.reglages.multi = QSET.gs; Store.save(); draw(); };
-      bindSetup();
+      bindSetup(draw);
     };
     draw();
   });
@@ -352,6 +375,7 @@ function pageListe(gid) {
 }
 function spCard(s, cls = '') {
   const ph = photoOf(s, true);
+  if (['amphibiens', 'membracides'].includes(s.g)) cls += ' fit ' + s.g;
   return `<a class="sp ${cls}" href="#/f/${encodeURIComponent(s.id)}" style="text-decoration:none;color:inherit">
     ${ph ? `<img class="ph" src="${ph}" alt="" loading="lazy">` : `<div class="noph">Pas encore de photo</div>`}
     ${known(s.id) ? `<span class="dot">${I.check}</span>` : ''}
@@ -379,7 +403,7 @@ function pageFiche(id) {
     const kv = [['Taille', s.taille], ['Habitat', s.habitat], ['Alimentation', s.alim]].filter(x => x[1]);
     const confs = s.conf.map(c => { const t = SP.find(x => x.g === s.g && (x.vern === c || x.nom === c || nameOf(x).toLowerCase() === c.toLowerCase())); return t ? `<a href="#/f/${t.id}">${esc(c)}</a>` : esc(c); });
     const st = Store.d.sp[s.id];
-    view().innerHTML = `<div class="fiche" style="--c:${g.c}">
+    view().innerHTML = `<div class="fiche ${['amphibiens', 'membracides'].includes(s.g) ? 'fit ' + s.g : ''}" style="--c:${g.c}">
       <a class="back" href="#/g/${s.g}/liste">${I.left.replace('<svg', '<svg width="18" height="18"')} ${g.nom}</a>
       ${s.pres.length ? `<div class="gal" id="gal"><img id="galimg" alt="${esc(nameOf(s))}"><div class="cred" id="galcred"></div>
         ${s.pres.length > 1 ? `<button class="nav l" id="gl">${I.left.replace('<svg', '<svg width="22" height="22"')}</button><button class="nav r" id="gr">${I.right.replace('<svg', '<svg width="22" height="22"')}</button>` : ''}</div>
@@ -396,7 +420,7 @@ function pageFiche(id) {
       ${confs.length || s.confTxt ? `<div class="panel"><h3>Confusions possibles</h3>${confs.length ? `<p style="margin:0">${confs.join(', ')}</p>` : ''}${s.confTxt ? `<p class="wiki" style="margin:${confs.length ? '8px' : 0} 0 0">${esc(s.confTxt)}</p>` : ''}</div>` : ''}
       ${s.infos ? `<div class="panel"><h3>${s.sg === 'Micrathena & Gasteracantha' ? 'Description (femelle)' : s.g === 'membracides' ? 'Description' : s.g === 'scorpions' ? 'Répartition et remarques' : 'À savoir'}</h3><p class="wiki" style="margin:0">${esc(s.infos)}</p></div>` : ''}
       ${s.d && s.d.w && s.d.w.length > 90 ? `<div class="panel"><h3>Wikipédia</h3><p class="wiki" style="margin:0">${esc(s.d.w)}${s.d.w.length >= 418 ? '…' : ''}</p><p class="src">Résumé Wikipédia (CC BY-SA) via iNaturalist.</p></div>` : ''}
-      ${s.d && s.d.pt.length ? `<div class="panel mapbox"><h3>Observations en Guyane</h3>${distMap(s.d.pt, g.c)}<p class="note" style="text-align:center">Localités des observations iNaturalist de qualité recherche (positions non masquées).</p></div>` : (s.carte ? `<div class="panel mapbox"><h3>Répartition</h3><img src="${esc(s.carte)}" alt="" style="max-width:300px;width:100%;margin:0 auto"></div>` : '')}
+      ${s.d ? `<div class="panel mapbox"><h3>Observations iNaturalist en Guyane</h3><div id="lmap" class="lmap">${s.d.pt.length ? distMap(s.d.pt, g.c) : ''}</div><p class="note" style="text-align:center">Toutes les observations vérifiables de l'espèce en Guyane sur iNaturalist (carte iNat). <a href="https://www.inaturalist.org/observations?place_id=6949&taxon_id=${s.d.t}" target="_blank" rel="noopener">Voir sur iNaturalist ${I.ext}</a></p></div>` : ''}${s.carte ? `<div class="panel mapbox"><h3>Répartition (guide)</h3><img src="${esc(s.carte)}" alt="" style="max-width:300px;width:100%;margin:0 auto"></div>` : ''}
       <div class="panel" style="font-size:13.5px">${s.d ? `<a href="https://www.inaturalist.org/taxa/${s.d.t}" target="_blank" rel="noopener">Voir sur iNaturalist ${I.ext}</a>` : ''}
         <p class="src">Sources : ${esc(s.source)}${s.d ? ' ; photos iNaturalist (licences libres, auteurs cités)' : ''}.</p></div>
     </div>`;
@@ -404,7 +428,30 @@ function pageFiche(id) {
     if (s.pres.length) { show(0); $$('#th img').forEach(t => t.onclick = () => show(+t.dataset.i)); if ($('#gl')) { $('#gl').onclick = () => show(galIdx - 1); $('#gr').onclick = () => show(galIdx + 1); } }
     $('#vu').onclick = () => { if (Store.d.vu[s.id]) delete Store.d.vu[s.id]; else Store.d.vu[s.id] = 1; Store.save(); pageFiche(id); };
     $$('.son .play').forEach(b => b.onclick = () => toggleAudio(b.dataset.u, b));
+    if (s.d) inatMap($('#lmap'), s.d.t, g.c);
   });
+}
+/* carte Leaflet : fond OpenStreetMap + couche de points iNaturalist limitée à la Guyane */
+let LEAF = null;
+function loadLeaflet() {
+  if (window.L) return Promise.resolve();
+  if (LEAF) return LEAF;
+  LEAF = new Promise((ok, ko) => {
+    const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'; document.head.append(css);
+    const js = document.createElement('script'); js.src = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'; js.onload = ok; js.onerror = ko; document.head.append(js);
+  });
+  return LEAF;
+}
+function inatMap(el, taxon, col) {
+  if (!el || !navigator.onLine) return;
+  loadLeaflet().then(() => {
+    if (!document.body.contains(el)) return;
+    el.innerHTML = ''; el.classList.add('on');
+    const m = L.map(el, { scrollWheelZoom: false, attributionControl: true, zoomSnap: .25 });
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 15, attribution: '© OpenStreetMap' }).addTo(m);
+    L.tileLayer(`https://api.inaturalist.org/v1/points/{z}/{x}/{y}.png?taxon_id=${taxon}&place_id=6949&verifiable=true&color=${encodeURIComponent(col)}`, { maxZoom: 15, attribution: 'iNaturalist' }).addTo(m);
+    m.fitBounds([[2.1, -54.65], [5.8, -51.6]]);
+  }).catch(() => { });
 }
 function distMap(pts, col) {
   const C = CARTE, P = (lo, la) => [((lo - C.LON0) * C.K * C.C).toFixed(1), ((C.LAT0 - la) * C.K).toFixed(1)];
@@ -422,6 +469,131 @@ function toggleAudio(u, btn) {
   AUDIO = new Audio(u); AUDIO_BTN = btn; btn.innerHTML = I.pause; btn.classList.add('playing');
   AUDIO.play().catch(() => { toast('Lecture impossible (hors connexion ?)'); stopAudio(); });
   AUDIO.onended = () => stopAudio();
+}
+
+/* ================= ambiance mare (amphibiens) ================= */
+// Comme dans Krapo Kwizz : plusieurs espèces d'un même milieu chantent ensemble, on coche celles qu'on entend.
+let AMB = null;
+const MARE_LEVELS = { decouverte: ['Découverte', '2 espèces'], inter: ['Intermédiaire', '3 espèces'], expert: ['Expert', '4 espèces'], maitre: ['Maître', '6 espèces'] };
+const MARE_N = { decouverte: 2, inter: 3, expert: 4, maitre: 6 };
+const MARE_ROUNDS = 5;
+async function loadAmb() {
+  if (AMB) return AMB;
+  const t = await fetch('data/ambiances.csv').then(r => r.text()).catch(() => '');
+  AMB = t ? parseCSV(t).map(r => ({ id: r.id, per: r.periode, nom: r.nom, desc: r.description, ids: list(r.especes).filter(id => BY[id] && BY[id].sons.length) })) : [];
+  return AMB;
+}
+const Mix = {
+  ctx: null, nodes: [], cache: {}, on: false, tok: 0,
+  async load(url) { if (this.cache[url]) return this.cache[url]; const r = await fetch(url); const b = await this.ctx.decodeAudioData(await r.arrayBuffer()); return (this.cache[url] = b); },
+  async play(species) {
+    stopAudio(); this.stop();
+    this.ctx ||= new (window.AudioContext || window.webkitAudioContext)();
+    if (this.ctx.state === 'suspended') await this.ctx.resume();
+    const tok = ++this.tok; this.on = true; syncMix();
+    const bufs = await Promise.all(species.map(s => this.load(s.sons[0].u).catch(() => null)));
+    if (tok !== this.tok) return;
+    const t0 = this.ctx.currentTime + .05;
+    bufs.forEach((b, i) => {
+      if (!b) return;
+      const src = this.ctx.createBufferSource(); src.buffer = b; src.loop = true;
+      const gain = this.ctx.createGain(); gain.gain.value = .55 + Math.random() * .4;
+      const pan = this.ctx.createStereoPanner ? this.ctx.createStereoPanner() : null;
+      if (pan) { pan.pan.value = (i / Math.max(1, bufs.length - 1) - .5) * 1.2; src.connect(gain); gain.connect(pan); pan.connect(this.ctx.destination); } else { src.connect(gain); gain.connect(this.ctx.destination); }
+      src.start(t0 + Math.random() * 1.5, Math.random() * b.duration); this.nodes.push(src);
+    });
+  },
+  stop() { this.tok++; this.nodes.forEach(n => { try { n.stop(); } catch (e) { } }); this.nodes = []; this.on = false; syncMix(); },
+};
+function syncMix() { const b = $('#mplay'); if (b) { b.innerHTML = Mix.on ? I.pause : I.play; b.classList.toggle('playing', Mix.on); } }
+function mareSetupHTML() {
+  const M = QSET.mare;
+  const ambs = AMB.filter(a => !M.per || a.per === M.per);
+  const a = AMB.find(x => x.id === M.amb);
+  const best = Store.d.mareBest?.[`${M.lvl}/${M.amb || 'hasard' + M.per}`];
+  return `<div class="panel"><p class="note" style="margin:0 0 10px;font-size:14px">Plusieurs espèces chantent en même temps, comme sur le terrain. Elles vivent dans le même milieu et chantent au même moment : elles peuvent réellement s'entendre ensemble. Coche toutes celles que tu entends.</p>
+      <h3>Difficulté</h3><div class="chips" id="mlvl">${Object.entries(MARE_LEVELS).map(([k, [t, d]]) => `<button class="chip ${M.lvl === k ? 'on' : ''}" data-v="${k}">${t} <small>${d}</small></button>`).join('')}</div>
+      <h3 style="margin-top:14px">Moment</h3><div class="chips" id="mper">${[['', 'Jour ou nuit'], ['nuit', 'La nuit'], ['jour', 'En journée']].map(([k, t]) => `<button class="chip ${M.per === k ? 'on' : ''}" data-v="${k}">${t}</button>`).join('')}</div>
+      <h3 style="margin-top:14px">Milieu</h3><div class="chips" id="mamb"><button class="chip ${!M.amb ? 'on' : ''}" data-v="">Au hasard</button>${ambs.map(x => `<button class="chip ${M.amb === x.id ? 'on' : ''}" data-v="${x.id}">${esc(x.nom)} <small>${x.ids.length}</small></button>`).join('')}</div>
+      ${a ? `<p class="note">${esc(a.desc)}</p>` : ''}
+      <p class="note">${MARE_ROUNDS} scènes${best ? ` · record : ${best} pts` : ''}. Sons : sonothèque de Krapo Kwizz.</p></div>
+    <button class="cta" id="mgo">Jouer</button>`;
+}
+function bindMare(redraw) {
+  const M = QSET.mare;
+  $$('#mlvl .chip').forEach(b => b.onclick = () => { M.lvl = b.dataset.v; redraw(); });
+  $$('#mper .chip').forEach(b => b.onclick = () => { M.per = b.dataset.v; const a = AMB.find(x => x.id === M.amb); if (a && M.per && a.per !== M.per) M.amb = ''; redraw(); });
+  $$('#mamb .chip').forEach(b => b.onclick = () => { M.amb = b.dataset.v; redraw(); });
+  $('#mgo').onclick = () => { Store.d.reglages.mare = { ...M }; Store.save(); startMare({ ...M }); };
+}
+let G = null;
+function startMare(M) {
+  G = { M, n: MARE_N[M.lvl] || 3, round: 0, score: 0, found: 0, total: 0, perfect: 0, misses: [], locked: false };
+  nextScene();
+}
+function nextScene() {
+  const g = G; if (!g) return;
+  if (g.round >= MARE_ROUNDS) return endMare();
+  g.round++; g.locked = false; g.sel = new Set();
+  const okPer = a => !g.M.per || a.per === g.M.per;
+  let ambs = g.M.amb ? AMB.filter(a => a.id === g.M.amb) : AMB.filter(a => a.ids.length >= g.n + 4 && okPer(a));
+  if (!ambs.length) ambs = AMB.filter(a => a.ids.length >= g.n + 1 && okPer(a));
+  if (!ambs.length) ambs = AMB.filter(a => a.ids.length >= g.n);
+  g.amb = pick(ambs);
+  g.present = shuffle(g.amb.ids).slice(0, Math.min(g.n, g.amb.ids.length));
+  const cand = g.amb.ids.map(id => BY[id]).sort((a, b) => a.nom.localeCompare(b.nom));
+  const c = GBY.amphibiens.c;
+  view().innerHTML = `<div style="--c:${c}">
+    <div class="qtop"><a class="back" style="margin:0" href="#/g/amphibiens" id="mquit">${I.left.replace('<svg', '<svg width="20" height="20"')}</a>
+      <div class="prog"><i style="width:${(g.round - 1) / MARE_ROUNDS * 100}%"></i></div><div class="cnt">${g.score} pts</div></div>
+    <div class="qbox audio mare"><div style="text-align:center"><button class="bigplay" id="mplay">${I.play}</button>
+      <p><b>${esc(g.amb.nom)}</b> · scène ${g.round}/${MARE_ROUNDS}</p><p style="margin-top:4px">${g.present.length} espèces chantent · ${cand.length} possibles</p></div></div>
+    <p class="note">${esc(g.amb.desc)}</p>
+    <div class="mpick" id="mpick">${cand.map(s => `<button class="mchip" data-id="${s.id}">${photoOf(s, true) ? `<img src="${photoOf(s, true)}" alt="">` : '<span class="noimg"></span>'}<span><b><i>${esc(s.nom)}</i></b><small>${esc(s.vern || '')}</small></span><span class="tick">${I.check}</span></button>`).join('')}</div>
+    <div class="mgo"><span class="note" id="mcount" style="margin:0">0 / ${g.present.length} cochée</span><button class="next" id="mvalid" disabled>Valider</button></div>
+    <div id="fb"></div></div>`;
+  $('#mquit').onclick = () => { Mix.stop(); G = null; };
+  $('#mplay').onclick = () => Mix.on ? Mix.stop() : Mix.play(g.present.map(id => BY[id]));
+  $$('.mchip').forEach(b => b.onclick = () => {
+    if (g.locked) return; const id = b.dataset.id;
+    g.sel.has(id) ? g.sel.delete(id) : g.sel.add(id); b.classList.toggle('on', g.sel.has(id));
+    $('#mcount').textContent = `${g.sel.size} / ${g.present.length} cochée${g.sel.size > 1 ? 's' : ''}`; $('#mvalid').disabled = !g.sel.size;
+  });
+  $('#mvalid').onclick = validateScene;
+  Mix.play(g.present.map(id => BY[id]));
+}
+function validateScene() {
+  const g = G; if (g.locked) return; g.locked = true;
+  const good = g.present.filter(id => g.sel.has(id)), missed = g.present.filter(id => !g.sel.has(id)), wrong = [...g.sel].filter(id => !g.present.includes(id));
+  const perfect = !missed.length && !wrong.length;
+  const pts = Math.max(0, good.length * 100 - wrong.length * 50 + (perfect ? 100 : 0));
+  g.score += pts; g.found += good.length; g.total += g.present.length; if (perfect) g.perfect++;
+  for (const id of g.present) { const st = Store.sp(id); g.sel.has(id) ? st.ok++ : (st.ko++, g.misses.includes(id) || g.misses.push(id)); }
+  Store.save();
+  $('.qtop .cnt').textContent = g.score + ' pts';
+  $$('.mchip').forEach(b => { const id = b.dataset.id; b.disabled = true; b.classList.add(g.present.includes(id) ? (g.sel.has(id) ? 'right' : 'missed') : g.sel.has(id) ? 'wrong' : 'dim'); });
+  $('.mgo').remove();
+  $('#fb').innerHTML = `<div class="feedback ${perfect ? 'ok' : good.length ? 'mid' : 'ko'}" style="display:block">
+    <b>${perfect ? 'Parfait, tu as tout entendu !' : good.length ? `${good.length} sur ${g.present.length} trouvée${good.length > 1 ? 's' : ''}` : 'Aucune espèce trouvée…'}${pts ? ` +${pts} pts` : ''}</b>
+    <div style="font-weight:600;font-size:13.5px;margin:4px 0 8px">${wrong.length ? `${wrong.length} cochée${wrong.length > 1 ? 's' : ''} en trop. ` : ''}Réécoute chaque espèce seule :</div>
+    ${g.present.map(id => { const s = BY[id]; return `<div class="son">${photoOf(s, true) ? `<img src="${photoOf(s, true)}" alt="" style="width:44px;height:44px;border-radius:10px;object-fit:cover">` : ''}<div style="flex:1"><a href="#/f/${s.id}"><b><i>${esc(s.nom)}</i></b></a><small>${esc(s.vern || '')}</small></div><button class="play" data-u="${esc(s.sons[0].u)}">${I.play}</button></div>`; }).join('')}
+    <div style="text-align:right;margin-top:8px"><button class="next" id="nx">${g.round >= MARE_ROUNDS ? 'Résultat' : 'Scène suivante'}</button></div></div>`;
+  $$('#fb .play').forEach(b => b.onclick = () => { Mix.stop(); toggleAudio(b.dataset.u, b); });
+  $('#nx').onclick = () => { stopAudio(); nextScene(); };
+}
+function endMare() {
+  const g = G; Mix.stop(); G = null;
+  const key = `${g.M.lvl}/${g.M.amb || 'hasard' + g.M.per}`;
+  Store.d.mareBest ??= {};
+  const prev = Store.d.mareBest[key] || 0, record = g.score > prev;
+  if (record) Store.d.mareBest[key] = g.score; Store.save();
+  view().innerHTML = `<div class="result" style="--c:${GBY.amphibiens.c}">
+    <div class="qq" style="text-align:center">Ambiance mare · ${MARE_LEVELS[g.M.lvl][0]}</div>
+    <div class="big">${g.score}</div><div>points${record ? ' · nouveau record !' : prev ? ` · record : ${prev}` : ''}</div>
+    <p style="font-weight:700">${g.found}/${g.total} espèces trouvées · ${g.perfect} scène${g.perfect > 1 ? 's' : ''} parfaite${g.perfect > 1 ? 's' : ''}</p>
+    ${g.misses.length ? `<div class="qq">Espèces manquées</div><div class="rlist">${g.misses.map(id => spCard(BY[id], 'ko')).join('')}</div>` : ''}
+    <button class="cta" id="again">Rejouer</button><a class="cta alt" href="#/g/amphibiens">Changer de mode</a></div>`;
+  $('#again').onclick = () => startMare(g.M);
 }
 
 /* ================= quiz ================= */
@@ -495,7 +667,7 @@ function nextQ() {
     Q.cur.ph = Object.fromEntries(opts.map(s => [s.id, pick(s.quizPh)]));
     const n = names(t);
     body = `<div class="qq">${multiLab}laquelle est <span class="qname">${n.main}</span>${n.sub ? ` <span class="qsub">(${n.sub})</span>` : ''} ?</div>
-      <div class="pchoices">${opts.map(s => `<button class="pchoice" data-id="${s.id}"><img src="${Q.cur.ph[s.id].u}" alt=""></button>`).join('')}</div>
+      <div class="pchoices">${opts.map(s => `<button class="pchoice ${['amphibiens', 'membracides'].includes(s.g) ? 'fit ' + s.g : ''}" data-id="${s.id}"><img src="${Q.cur.ph[s.id].u}" alt=""></button>`).join('')}</div>
       <button class="swap" id="swap">${I.photo} Changer les photos</button>`;
   } else {
     if (Q.mode === 'chant') {
