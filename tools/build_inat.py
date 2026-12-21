@@ -129,7 +129,7 @@ for g in groups:
 import glob
 have = set()
 for f in glob.glob('data/g/*.json'):
-    if f.endswith(('sons-oiseaux.json', '_photos.json')): continue
+    if f.endswith(('sons-oiseaux.json', 'avec-photo.json')): continue
     for k, v in json.load(open(f)).items():
         if v.get('ph') or v.get('q'): have.add(k)
-json.dump(sorted(have), open('data/g/_photos.json', 'w'), separators=(',', ':'))
+json.dump(sorted(have), open('data/g/avec-photo.json', 'w'), separators=(',', ':'))

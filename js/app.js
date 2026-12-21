@@ -26,7 +26,7 @@ function parseCSV(text) {
 function rng(seed) { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 function hashStr(s) { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
 const seededShuffle = (a, r) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = r() * (i + 1) | 0;[a[i], a[j]] = [a[j], a[i]]; } return a; };
-const APP_VERSION = '8 (21/12/2026)';
+const APP_VERSION = '9 (21/12/2026)';
 const today = (d = new Date()) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 function toast(msg, ms = 2600) { const t = document.createElement('div'); t.className = 'toast'; t.innerHTML = msg; document.body.append(t); setTimeout(() => t.remove(), ms); }
 
@@ -136,7 +136,7 @@ const PAYS = { GF: 'Guyane', SR: 'Suriname', GY: 'Guyana', BR: 'Brésil', VE: 'V
 const LICS = { 'cc0': 'CC0', 'cc-by': 'CC BY', 'cc-by-nc': 'CC BY-NC', 'cc-by-sa': 'CC BY-SA', 'cc-by-nc-sa': 'CC BY-NC-SA' };
 
 async function loadBase() {
-  const [csv, carte, avecPhoto] = await Promise.all([fetch('data/especes.csv', { cache: 'no-cache' }).then(r => r.text()), fetch('data/carte.json').then(r => r.json()), fetch('data/g/_photos.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null)]);
+  const [csv, carte, avecPhoto] = await Promise.all([fetch('data/especes.csv', { cache: 'no-cache' }).then(r => r.text()), fetch('data/carte.json').then(r => r.json()), fetch('data/g/avec-photo.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null)]);
   CARTE = carte;
   SP = parseCSV(csv).map(r => ({
     id: r.id, g: r.groupe, sg: r.sous_groupe, nom: r.nom, vern: r.vern, fam: r.famille, alt: r.alt, taille: r.taille, habitat: r.habitat, alim: r.alimentation,
