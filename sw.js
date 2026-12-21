@@ -1,5 +1,5 @@
 // Bèt Kwizz — hors connexion. Augmenter VERSION à chaque modification du code.
-const VERSION = 'bet-app-v7';
+const VERSION = 'bet-app-v8';
 const MEDIA = 'bet-media-v1';
 const SHELL = ['./', 'index.html', 'css/style.css', 'js/app.js', 'data/especes.csv', 'data/carte.json', 'data/ambiances.csv', 'data/g/_photos.json', 'manifest.webmanifest',
   'assets/icon-192.png', 'assets/logo-blanc.svg',
@@ -18,7 +18,7 @@ self.addEventListener('fetch', e => {
     return;
   }
   if (url.origin !== location.origin) return;
-  e.respondWith(fetch(e.request).then(r => {
+  e.respondWith(fetch(e.request, { cache: 'no-cache' }).then(r => {
     if (r.ok) { const copy = r.clone(); caches.open(VERSION).then(c => c.put(e.request, copy)); }
     return r;
   }).catch(() => caches.match(e.request, { ignoreSearch: true }).then(hit => hit || caches.match('index.html'))));
