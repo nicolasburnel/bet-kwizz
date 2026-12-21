@@ -530,7 +530,7 @@ function mareSetupHTML() {
       <h3 style="margin-top:14px">Moment</h3><div class="chips" id="mper">${[['', 'Jour ou nuit'], ['nuit', 'La nuit'], ['jour', 'En journée']].map(([k, t]) => `<button class="chip ${M.per === k ? 'on' : ''}" data-v="${k}">${t}</button>`).join('')}</div>
       <h3 style="margin-top:14px">Milieu</h3><div class="chips" id="mamb"><button class="chip ${!M.amb ? 'on' : ''}" data-v="">Au hasard</button>${ambs.map(x => `<button class="chip ${M.amb === x.id ? 'on' : ''}" data-v="${x.id}">${esc(x.nom)} <small>${x.ids.length}</small></button>`).join('')}</div>
       ${a ? `<p class="note">${esc(a.desc)}</p>` : ''}
-      <p class="note">${MARE_ROUNDS} scènes${best ? ` · record : ${best} pts` : ''}. Sons : sonothèque de Krapo Kwizz.</p></div>
+      <p class="note">${MARE_ROUNDS} scènes${best ? ` · record : ${best} pts` : ''}. Sons : sonothèque Cerato.</p></div>
     <button class="cta" id="mgo">Jouer</button>`;
 }
 function bindMare(redraw) {
@@ -769,7 +769,7 @@ function pageGuides() {
   view().innerHTML = `<div class="sec" style="margin-top:4px"><h2>Guides</h2></div>
     <p class="note" style="margin-top:0">Les guides d'identification de Guyane, en libre accès sur <a href="https://naturatheque.fr/bibliotheque-naturaliste/" target="_blank" rel="noopener">Naturathèque</a>. Les textes des fiches en sont tirés.</p>
     ${GROUPS.map(g => { const gs = GUIDES.filter(x => x.g === g.id); return gs.length ? `<div class="sec"><h2 style="font-size:19px;color:${g.c}">${g.nom}</h2></div><div class="guides">${gs.map(x => `<${x.u ? `a href="${x.u}" target="_blank" rel="noopener"` : 'div'} class="guide" style="--c:${g.c}"><span class="gi">${I.guide}</span><span><b>${esc(x.t)}</b><small>${x.u ? 'PDF · Naturathèque' : 'Guide transmis par l\'auteur'}</small></span></${x.u ? 'a' : 'div'}>`).join('')}</div>` : ''; }).join('')}
-    <div class="panel"><h3>Crédits</h3><p class="wiki" style="margin:0">Photos : contributeurs iNaturalist (licences Creative Commons, auteur cité sous chaque photo), guides Amphibiens, Serpents et Micrathena de Guyane avec l'accord des auteurs. Chants : contributeurs xeno-canto (licences CC). Listes d'espèces : Faune-Guyane, Naturathèque et catalogues cités sur chaque fiche.</p></div>`;
+    <div class="panel"><h3>Crédits</h3><p class="wiki" style="margin:0">Photos : contributeurs iNaturalist (licences Creative Commons, auteur cité sous chaque photo), guides Amphibiens, Serpents et Micrathena de Guyane avec l'accord des auteurs. Chants d'oiseaux : contributeurs xeno-canto (licences CC). Chants d'amphibiens : sonothèque Cerato, avec autorisation. Listes d'espèces : Faune-Guyane, Naturathèque et catalogues cités sur chaque fiche.</p></div>`;
 }
 
 /* ================= démarrage ================= */
