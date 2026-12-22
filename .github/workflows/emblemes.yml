@@ -1,0 +1,22 @@
+name: Photos de présentation
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['data/emblemes_src.json', 'tools/emblemes.py']
+permissions:
+  contents: write
+jobs:
+  emb:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: python tools/emblemes.py
+      - run: |
+          git config user.name "bet-kwizz-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/emblemes.json
+          git diff --cached --quiet || git commit -m "Photos de présentation des groupes"
+          git pull --rebase && git push
