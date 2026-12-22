@@ -298,3 +298,9 @@ img:not([src]),img[src=""]{visibility:hidden}
 @media (max-width:640px){.gstrip{grid-template-columns:repeat(3,1fr);height:118px}.gstrip img:nth-child(n+4){display:none}}
 .ghead.strip .gtxt{background:var(--c);padding:12px 16px 13px}
 .ghead.strip h1{font-size:32px}
+
+/* cases des groupes : photo nette, sans voile coloré ni barre */
+.gcard::before{display:none}
+.gcard{background:#1b2a22}
+.gcard .gin{left:0;right:0;bottom:0;padding:22px 12px 10px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.55))}
+.gcard b,.gcard small{text-shadow:0 1px 3px rgba(0,0,0,.7)}

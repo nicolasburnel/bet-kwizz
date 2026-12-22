@@ -5,7 +5,8 @@
   "lic": "",
   "sp": "Trachycephalus resinifictrix",
   "obs": 331587811,
-  "ok": false
+  "ok": false,
+  "pos": "50% 50%"
  },
  "chiropteres": {
   "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/431187877/large.jpeg",
@@ -13,7 +14,8 @@
   "lic": "cc-by-nc",
   "sp": "Vampyrum spectrum",
   "obs": 241903274,
-  "ok": true
+  "ok": true,
+  "pos": "50% 30%"
  },
  "membracides": {
   "u": "https://static.inaturalist.org/photos/642909544/large.jpg",
@@ -21,7 +23,8 @@
   "lic": "",
   "sp": "Bocydium globulare",
   "obs": 352259023,
-  "ok": false
+  "ok": false,
+  "pos": "50% 50%"
  },
  "phasmes": {
   "u": "https://static.inaturalist.org/photos/359525265/large.jpg",
@@ -29,7 +32,8 @@
   "lic": "",
   "sp": "Pterinoxylus eucnemis",
   "obs": 184716406,
-  "ok": false
+  "ok": false,
+  "pos": "50% 50%"
  },
  "orthopteres": {
   "u": "https://static.inaturalist.org/photos/61745556/large.jpg",
@@ -37,7 +41,8 @@
   "lic": "",
   "sp": "Monachidium lunum",
   "obs": 38814515,
-  "ok": false
+  "ok": false,
+  "pos": "50% 50%"
  },
  "scorpions": {
   "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/434531808/large.jpeg",
@@ -45,6 +50,16 @@
   "lic": "cc-by-nc",
   "sp": "Tityus obscurus",
   "obs": 243672816,
-  "ok": true
+  "ok": true,
+  "pos": "50% 50%"
+ },
+ "mantes": {
+  "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/113287180/large.jpg",
+  "by": "gonzalonazati",
+  "lic": "cc-by-nc",
+  "sp": "Callibia diana",
+  "obs": null,
+  "ok": true,
+  "pos": "35% 45%"
  }
 }

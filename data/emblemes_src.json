@@ -1,9 +1,38 @@
 {
-  "amphibiens": {"obs": 331587811},
-  "chiropteres": {"obs": 241903274},
-  "membracides": {"obs": 352259023},
-  "phasmes": {"obs": 184716406},
-  "mantes": {"photo": 113287180},
-  "orthopteres": {"obs": 38814515},
-  "scorpions": {"obs": 243672816}
+ "amphibiens": {
+  "obs": 331587811,
+  "pos": "50% 50%"
+ },
+ "chiropteres": {
+  "obs": 241903274,
+  "pos": "50% 30%"
+ },
+ "membracides": {
+  "obs": 352259023,
+  "pos": "50% 50%"
+ },
+ "phasmes": {
+  "obs": 184716406,
+  "pos": "50% 50%"
+ },
+ "mantes": {
+  "fixe": {
+   "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/113287180/large.jpg",
+   "by": "gonzalonazati",
+   "lic": "cc-by-nc",
+   "sp": "Callibia diana",
+   "obs": null,
+   "ok": true,
+   "pos": "35% 45%"
+  },
+  "pos": "35% 45%"
+ },
+ "orthopteres": {
+  "obs": 38814515,
+  "pos": "50% 50%"
+ },
+ "scorpions": {
+  "obs": 243672816,
+  "pos": "50% 50%"
+ }
 }

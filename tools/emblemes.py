@@ -13,6 +13,8 @@ def clean(a):
 src = json.load(open('data/emblemes_src.json')); out = {}
 for g, s in src.items():
     try:
+        if 'fixe' in s:
+            out[g] = dict(s['fixe'], pos=s.get('pos', '50% 50%')); continue
         if 'obs' in s:
             o = get(f"https://api.inaturalist.org/v1/observations/{s['obs']}")['results'][0]
             p = o['photos'][s.get('i', 0)]; sp = (o.get('taxon') or {}).get('name', ''); obs = o['id']
@@ -22,7 +24,7 @@ for g, s in src.items():
                 o = get(f"https://api.inaturalist.org/v1/observations?photo_id={s['photo']}")['results'][0]; sp = sp or (o.get('taxon') or {}).get('name', ''); obs = o['id']
             except Exception: pass
         url = (p.get('url') or '').replace('square', 'large')
-        out[g] = {'u': url, 'by': clean(p.get('attribution')), 'lic': p.get('license_code') or '', 'sp': sp, 'obs': obs, 'ok': (p.get('license_code') in OK)}
+        out[g] = {'u': url, 'by': clean(p.get('attribution')), 'lic': p.get('license_code') or '', 'sp': sp, 'obs': obs, 'ok': (p.get('license_code') in OK), 'pos': s.get('pos', '50% 50%'), 'autorise': s.get('autorise', False)}
         print(g, out[g])
     except Exception as e:
         print('ERREUR', g, e)

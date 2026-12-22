@@ -26,7 +26,7 @@ function parseCSV(text) {
 function rng(seed) { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 function hashStr(s) { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
 const seededShuffle = (a, r) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = r() * (i + 1) | 0;[a[i], a[j]] = [a[j], a[i]]; } return a; };
-const APP_VERSION = '9 (21/12/2026)';
+const APP_VERSION = '10 (22/12/2026)';
 const today = (d = new Date()) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 function toast(msg, ms = 2600) { const t = document.createElement('div'); t.className = 'toast'; t.innerHTML = msg; document.body.append(t); setTimeout(() => t.remove(), ms); }
 
@@ -148,6 +148,8 @@ async function loadBase() {
   // on retire les espèces sans aucune photo (ni iNaturalist, ni guide)
   if (avecPhoto) { const ok = new Set(avecPhoto); SP = SP.filter(s => s.loc.length || ok.has(s.id)); }
   for (const s of SP) BY[s.id] = s;
+  // photos de présentation choisies (libres, ou avec l'accord de l'auteur)
+  try { const em = await fetch('data/emblemes.json', { cache: 'no-cache' }).then(r => r.json()); for (const [g, e] of Object.entries(em)) if (GBY[g] && (e.ok || e.autorise) && e.u) GBY[g].img = { u: e.u, by: e.by, lic: e.lic, sp: e.sp, pos: e.pos }; } catch (e) { }
 }
 function guideCredit(r) { const m = /photos : (.*)$/.exec(r.source || ''); return m ? '© ' + m[1] + ' (guide Micrathena de Guyane)' : r.source; }
 
@@ -261,7 +263,7 @@ function pageHome() {
   <div class="groupes">${GROUPS.map(g => { const st = groupStats(g.id); return `
     <a class="gcard" href="#/g/${g.id}" style="--c:${g.c}">
       <img alt="" loading="lazy" data-g="${g.id}">
-      <div class="gin"><b>${g.nom}</b><small>${st.n} espèces · ${st.known} reconnues</small><div class="bar"><i style="width:${st.n ? st.known / st.n * 100 : 0}%"></i></div></div>
+      <div class="gin"><b>${g.nom}</b><small>${st.n} espèces</small></div>
     </a>`; }).join('')}</div>`;
   $('#go-defi').onclick = () => dd ? toast('Défi déjà joué aujourd\'hui 🙂') : (location.hash = '#/defi');
   for (const g of GROUPS) { const set = () => { const im = $(`img[data-g="${g.id}"]`), gi = groupImg(g); if (im && gi) { im.src = gi.u; im.style.objectPosition = gi.pos || ''; } }; if (g.img) set(); else loadGroup(g.id).then(set); }
