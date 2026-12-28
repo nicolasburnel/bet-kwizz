@@ -1,0 +1,22 @@
+name: Batracanto — chants d'anoures xeno-canto
+on: { workflow_dispatch: { inputs: { max: { description: "Enregistrements max par espèce", default: "25" } } } }
+permissions: { contents: write }
+jobs:
+  xc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+      - run: pip install -q numpy ai-edge-litert
+      - run: python tools/batracanto/xc_fetch.py
+        env: { XC_KEY: '${{ secrets.XC_KEY }}', XC_MAX: '${{ github.event.inputs.max }}' }
+      - run: |
+          git config user.name "bet-kwizz-bot"; git config user.email "bot@users.noreply.github.com"
+          git checkout --orphan batracanto-xc
+          git rm -rf --cached . -q
+          git add xc
+          git commit -qm "Batracanto : empreintes xeno-canto"
+          git push -f origin batracanto-xc
