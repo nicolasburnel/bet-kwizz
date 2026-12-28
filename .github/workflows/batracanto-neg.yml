@@ -1,0 +1,19 @@
+name: Batracanto — exemples sans grenouille (xeno-canto)
+on: workflow_dispatch
+permissions: { contents: write }
+jobs:
+  neg:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+      - run: pip install -q numpy ai-edge-litert
+      - run: python tools/batracanto/xc_neg.py
+        env: { XC_KEY: '${{ secrets.XC_KEY }}' }
+      - run: |
+          git config user.name "bet-kwizz-bot"; git config user.email "bot@users.noreply.github.com"
+          git checkout --orphan batracanto-neg; git rm -rf --cached . -q; git add xc/neg xc/neg.csv
+          git commit -qm "Batracanto : exemples sans grenouille"; git push -f origin batracanto-neg
