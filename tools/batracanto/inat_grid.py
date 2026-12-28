@@ -8,7 +8,9 @@ def get(u):
                 time.sleep(1.0); return json.load(r)
         except Exception as e: print('retry', e, file=sys.stderr); time.sleep(5 * (k + 1))
     return {}
-rows = [r for r in csv.DictReader(open('data/especes.csv', encoding='utf-8')) if r['groupe'] == 'amphibiens' and r['inat_id']]
+T = json.load(open('data/g/amphibiens.json'))
+rows = [dict(r, inat_id=str(T.get(r['id'], {}).get('t') or r['inat_id'])) for r in csv.DictReader(open('data/especes.csv', encoding='utf-8')) if r['groupe'] == 'amphibiens']
+rows = [r for r in rows if r['inat_id'] not in ('', 'None')]
 out = {}
 for r in rows:
     m, mois, n, idb = {}, [0] * 12, 0, 0
