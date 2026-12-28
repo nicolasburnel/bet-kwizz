@@ -1,0 +1,130 @@
+id,nom,vern,famille,habitat_guide,moeurs,habitats,activite,pheno,milieux_krapo,carte,abondance,n_enreg_locaux
+allophryne-ruthveni,Allophryne ruthveni,Allophryne arlequin,Allophrynidae,Forêt mature (mare et zone hydromorphe),A,foret|mare,nuit,111211100021,mare-forestiere,allophryne-ruthveni.webp,C,2
+ranitomeya-variabilis,Ranitomeya variabilis,Dendrobate à ventre tacheté,Dendrobatidae,"Forêt mature, dégradée et savane-roche",T,foret|savane-roche,jour,111111111121,sous-bois-jour,ranitomeya-variabilis.webp,C,2
+dendrobates-tinctorius,Dendrobates tinctorius,Dendrobate à tapirer,Dendrobatidae,Forêt mature (zone de relief),T,foret,jour,211111110111,sous-bois-jour,dendrobates-tinctorius.webp,C,2
+ameerega-hahneli,Ameerega hahneli,Dendrobate cliquetant,Dendrobatidae,Forêt mature et dégradée,T,foret,jour,122111100111,sous-bois-jour,ameerega-hahneli.webp,C,2
+allobates-femoralis,Allobates femoralis,Allobate fémorale,Aromobatidae,Forêt mature et dégradée,T,crique|foret,jour,222221100222,sous-bois-jour|crique-jour,allobates-femoralis.webp,TC,2
+allobates-granti,Allobates granti,Allobate à flancs noirs,Aromobatidae,Forêt mature,T,foret,jour,122221000011,sous-bois-jour,allobates-granti.webp,C,2
+allobates-ripicolus,Allobates ripicolus,Allobate à gorge jaune,Aromobatidae,Forêt mature,T,foret,jour,100100000000,,allobates-ripicolus.webp,R,1
+anomaloglossus-baeobatrachus,Anomaloglossus baeobatrachus,Anomaloglosse des Guyanes,Aromobatidae,Forêt mature et dégradée,T,crique|foret,jour,122110000111,sous-bois-jour|crique-jour,anomaloglossus-baeobatrachus.webp,TC,2
+anomaloglossus-sp-1,Anomaloglossus sp. 1,Anomaloglosse sp. 1 (aff. baeobatrachus),Aromobatidae,,,,jour,,,,,0
+anomaloglossus-mitaraka,Anomaloglossus mitaraka,Anomaloglosse du Mitaraka,Aromobatidae,Forêt mature (zone hydromorphe du sud-ouest),T,foret|mare,jour,011000000000,,anomaloglossus-mitaraka.webp,TR,1
+anomaloglossus-blanci,Anomaloglossus blanci,Anomaloglosse de Blanc,Aromobatidae,Forêt mature (ruisseaux rocheux du nord-est),T,crique|foret|savane-roche,jour,010001100000,crique-jour,anomaloglossus-blanci.webp,R,2
+anomaloglossus-degranvillei,Anomaloglossus degranvillei,Anomaloglosse de Degranville,Aromobatidae,Forêt mature (ruisseaux de montagne),T,crique|foret,jour,000000000000,crique-jour,anomaloglossus-degranvillei.webp,TR,1
+anomaloglossus-dewynteri,Anomaloglossus dewynteri,Anomaloglosse de Dewynter,Aromobatidae,Forêt mature (ruisseaux rocheux de montagne),T,crique|foret|savane-roche,jour,100000000000,crique-jour,anomaloglossus-dewynteri.webp,TR,1
+anomaloglossus-surinamensis,Anomaloglossus surinamensis,Anomaloglosse du Suriname,Aromobatidae,Forêt mature (zone hydromorphe et ruisseaux rocheux de montagne),T,crique|foret|mare|savane-roche,jour,211111000001,crique-jour,anomaloglossus-surinamensis.webp,PF,2
+cochranella-geijskesi,Cochranella geijskesi,Centrolène splendide,Centrolenidae,Forêt mature et dégradée (bord de crique),A,crique|foret,nuit,121111100011,crique-nuit,cochranella-geijskesi.webp,C,2
+teratohyla-midas,Teratohyla midas,Centrolène à points jaunes,Centrolenidae,Forêt mature et dégradée (bord de crique),A,crique|foret,nuit,121111100011,crique-nuit,teratohyla-midas.webp,C,2
+hyalinobatrachium-cappellei,Hyalinobatrachium cappellei,Centrolène ponctuée,Centrolenidae,Forêt mature et dégradée (petite crique),A,crique|foret,nuit,221211000011,crique-nuit,hyalinobatrachium-cappellei.webp,C,2
+hyalinobatrachium-mondolfii,Hyalinobatrachium mondolfii,Centrolène siffleuse,Centrolenidae,Forêt mature (bord de crique et fleuve),A,crique|foret,nuit,121111100011,crique-nuit,hyalinobatrachium-mondolfii.webp,C,2
+hyalinobatrachium-kawense,Hyalinobatrachium kawense,Centrolène de Kaw,Centrolenidae,Forêt mature (zone hydromorphe et crique),A,crique|foret|mare,nuit,211111000012,crique-nuit,hyalinobatrachium-kawense.webp,PF,2
+hyalinobatrachium-iaspidiense,Hyalinobatrachium iaspidiense,Centrolène de Yuruani,Centrolenidae,Forêt mature (bord de crique et fleuve),A,crique|foret,nuit,122211000011,crique-nuit,hyalinobatrachium-iaspidiense.webp,C,2
+hyalinobatrachium-tricolor,Hyalinobatrachium tricolor,Centrolène tricolore,Centrolenidae,Forêt mature (bord de fleuve et grande crique),A,crique|foret,nuit,111110000002,,hyalinobatrachium-tricolor.webp,PF,2
+hyalinobatrachium-sp-1,Hyalinobatrachium sp. 1,Centrolène sp. 1,Centrolenidae,Forêt mature (bord de fleuve et grande crique),A,crique|foret,nuit,121111100011,,hyalinobatrachium-sp-1.webp,PF,2
+hyalinobatrachium-sp-2,Hyalinobatrachium sp. 2,Centrolène sp. 2,Centrolenidae,,,,nuit,,,,,0
+hyalinobatrachium-taylori,Hyalinobatrachium taylori,Centrolène de Taylor,Centrolenidae,Forêt mature (grande crique),A,crique|foret,nuit,111211100011,,hyalinobatrachium-taylori.webp,C,2
+vitreorana-ritae,Vitreorana ritae,Centrolène des Oyampis,Centrolenidae,Forêt mature et dégradée (bord de crique),A,crique|foret,nuit,111211100011,crique-nuit,vitreorana-ritae.webp,C,2
+boana-ornatissima,Boana ornatissima,Rainette ornée,Hylidae,Forêt mature (grande crique et fleuve),A,crique|foret,nuit,010000000000,crique-nuit,boana-ornatissima.webp,PF,2
+boana-cinerascens,Boana cinerascens,Rainette centrolène,Hylidae,Forêt mature et dégradée (zone hydromorphe),A,foret|mare,nuit,222222221012,mare-forestiere,boana-cinerascens.webp,TC,2
+boana-punctata,Boana punctata,Rainette ponctuée,Hylidae,"Forêt dégradée, savane et marais (littoral)",A,foret|littoral|mare|savane,nuit,222222221122,savane-marais,boana-punctata.webp,TC,2
+boana-boans,Boana boans,Rainette patte d'oie,Hylidae,Forêt mature et dégradée (bord de crique et de fleuve),A,crique|foret,nuit,222222222222,crique-nuit,boana-boans.webp,TC,2
+boana-xerophylla,Boana xerophylla,Rainette crépitante,Hylidae,Forêt dégradée et savane-roche (nord-ouest et sud),A,foret|savane-roche,nuit,010111101001,,boana-xerophylla.webp,PF,2
+boana-calcarata,Boana calcarata,Rainette éperonnée,Hylidae,Forêt mature et dégradée (zone hydromorphe et crique),A,crique|foret|mare,nuit,222222211122,crique-nuit,boana-calcarata.webp,TC,2
+boana-dentei,Boana dentei,Rainette des bas-fonds,Hylidae,Forêt mature (zone hydromorphe et crique),A,crique|foret|mare,nuit,111211000011,crique-nuit,boana-dentei.webp,C,2
+boana-courtoisae,Boana courtoisae,Rainette de Courtois,Hylidae,Forêt mature et dégradée (zone hydromorphe),A,foret|mare,nuit,222222211122,mare-forestiere,boana-courtoisae.webp,C,2
+boana-multifasciata,Boana multifasciata,Rainette à bandes,Hylidae,"Forêt dégradée, savane et marais",A,foret|littoral|mare|savane,nuit,222222221122,savane-marais,boana-multifasciata.webp,C,2
+boana-raniceps,Boana raniceps,Rainette des pripris,Hylidae,Marais (littoral),A,littoral|mare|savane,nuit,111111100011,savane-marais,boana-raniceps.webp,PF,2
+boana-diabolica,Boana diabolica,Rainette diable-rouge,Hylidae,Forêt mature (zone hydromorphe),A,foret|mare,nuit,110000000001,,boana-diabolica.webp,C,2
+boana-semilineata,Boana semilineata,Rainette à flancs étoilés,Hylidae,Forêt mature (bord de crique),A,crique|foret,nuit,111211111121,crique-nuit,boana-semilineata.webp,C,2
+dendropsophus-melanargyreus,Dendropsophus melanargyreus,Rainette frangée,Hylidae,Forêt mature (mare),A,foret|mare,nuit,000100000011,mare-forestiere,dendropsophus-melanargyreus.webp,PF,2
+dendropsophus-leucophyllatus,Dendropsophus leucophyllatus,Rainette à bandeau,Hylidae,Forêt mature et dégradée (mare),A,foret|mare,nuit,221222210012,mare-forestiere,dendropsophus-leucophyllatus.webp,TC,2
+dendropsophus-aff-mathiassoni,Dendropsophus aff. mathiassoni,Rainette à doigts orange,Hylidae,Forêt mature et dégradée,A,foret|mare,nuit,221222100012,mare-forestiere,dendropsophus-aff-mathiassoni.webp,TC,1
+dendropsophus-minusculus,Dendropsophus minusculus,Rainette minuscule,Hylidae,Marais (nord-ouest),A,mare,nuit,001111000000,,dendropsophus-minusculus.webp,TR,2
+dendropsophus-walfordi,Dendropsophus walfordi,Rainette naine,Hylidae,"Savane, zone urbaine et marais (littoral)",A,anthropique|littoral|mare|savane,nuit,222222210012,savane-marais|village,dendropsophus-walfordi.webp,C,2
+dendropsophus-leali,Dendropsophus leali,Rainette à œil rouge,Hylidae,Forêt mature (mare),A,foret|mare,nuit,111100000000,mare-forestiere,dendropsophus-leali.webp,R,2
+dendropsophus-aff-amicorum,Dendropsophus aff. amicorum,Rainette menue,Hylidae,Forêt mature et dégradée (mare),A,foret|mare,nuit,222222222222,mare-forestiere,dendropsophus-aff-amicorum.webp,TC,2
+dendropsophus-gaucheri,Dendropsophus gaucheri,Rainette de Gaucher,Hylidae,Savane et marais,A,mare|savane,nuit,100100000011,,dendropsophus-gaucheri.webp,R,2
+dendropsophus-counani,Dendropsophus counani,Rainette de Counani,Hylidae,Forêt mature (mare),A,foret|mare,nuit,010000000011,mare-forestiere,dendropsophus-counani.webp,PF,2
+sphaenorhynchus-lacteus,Sphaenorhynchus lacteus,Sphénorhynque lacté,Hylidae,Marais,A,littoral|mare|savane,nuit,010000000001,savane-marais,sphaenorhynchus-lacteus.webp,TR,2
+scinax-ruber,Scinax ruber,Scinax des maisons,Hylidae,"Forêt mature et dégradée, savane et zone urbaine",A,anthropique|foret|littoral|mare|savane,nuit,222222211122,savane-marais|village,scinax-ruber.webp,TC,2
+scinax-x-signatus,Scinax x-signatus,Scinax variable,Hylidae,"Forêt dégradée, savane et zone urbaine (littoral)",A,anthropique|foret|littoral|mare|savane,nuit,211111000012,savane-marais|village,scinax-x-signatus.webp,PF,1
+scinax-boesemani,Scinax boesemani,Scinax de Boeseman,Hylidae,"Forêt mature et dégradée (mare), savane et zone urbaine",A,anthropique|foret|littoral|mare|savane,nuit,222222210122,savane-marais,scinax-boesemani.webp,TC,2
+scinax-sp-3,Scinax sp. 3,Scinax à taches oranges,Hylidae,Forêt mature (mare),A,foret|mare,nuit,000000000011,mare-forestiere,scinax-sp-3.webp,R,1
+scinax-sp-1,Scinax cf. cruentomma,Scinax de Duellman,Hylidae,Forêt mature (mare),A,foret|mare,nuit,011100000011,mare-forestiere,scinax-sp-1.webp,PF,2
+scinax-aff-ruberoculatus,Scinax aff. ruberoculatus,Scinax à œil rouge,Hylidae,Forêt mature (mare),A,foret|mare,nuit,111111000122,mare-forestiere,scinax-aff-ruberoculatus.webp,C,1
+scinax-proboscideus,Scinax proboscideus,Scinax proboscidien,Hylidae,Forêt mature (mare),A,foret|mare,nuit,110110000011,mare-forestiere,scinax-proboscideus.webp,PF,2
+scinax-jolyi,Scinax jolyi,Scinax de Joly,Hylidae,Marais (nord-est),A,mare,nuit,000100000001,,scinax-jolyi.webp,TR,2
+scinax-cynocephalus,Scinax cynocephalus,Scinax des savanes,Hylidae,"Forêt dégradée, marais et savane (littoral)",A,foret|littoral|mare|savane,nuit,221222210012,savane-marais,scinax-cynocephalus.webp,C,2
+pseudis-paradoxa,Pseudis paradoxa,Grenouille paradoxale,Hylidae,Marais (littoral),Aq,littoral|mare|savane,nuit,222222210012,savane-marais,pseudis-paradoxa.webp,C,2
+osteocephalus-oophagus,Osteocephalus oophagus,Ostéocéphale oophage,Hylidae,Forêt mature et dégradée (absente de l’île de Cayenne),A,foret|mare,nuit,222222111122,mare-forestiere,osteocephalus-oophagus.webp,TC,2
+osteocephalus-taurinus,Osteocephalus taurinus,Ostéocéphale taurin,Hylidae,Forêt mature et dégradée,A,foret|mare,nuit,222221111122,mare-forestiere,osteocephalus-taurinus.webp,TC,2
+osteocephalus-cabrerai,Osteocephalus cabrerai,Ostéocéphale lichen,Hylidae,Forêt mature (crique),A,crique|foret,nuit,001200000000,crique-nuit,osteocephalus-cabrerai.webp,PF,1
+osteocephalus-helenae,Osteocephalus helenae,Ostéocéphale à flancs bleus,Hylidae,Forêt mature (crique),A,crique|foret,nuit,100100000010,crique-nuit,osteocephalus-helenae.webp,R,2
+osteocephalus-leprieurii,Osteocephalus leprieurii,Ostéocéphale de Leprieur,Hylidae,Forêt mature (mare),A,foret|mare,nuit,011200000122,mare-forestiere,osteocephalus-leprieurii.webp,C,2
+trachycephalus-coriaceus,Trachycephalus coriaceus,Trachycéphale coriace,Hylidae,Forêt mature (mare),A,foret|mare,nuit,000000000012,mare-forestiere,trachycephalus-coriaceus.webp,PF,2
+trachycephalus-hadroceps,Trachycephalus hadroceps,Trachycéphale métronome,Hylidae,Forêt mature,A,foret,nuit,221222100122,sous-bois-nuit,trachycephalus-hadroceps.webp,TC,2
+trachycephalus-resinifictrix,Trachycephalus resinifictrix,Trachycéphale Kunawalu,Hylidae,Forêt mature,A,foret,nuit,222222221122,sous-bois-nuit,trachycephalus-resinifictrix.webp,TC,2
+trachycephalus-typhonius,Trachycephalus typhonius,Trachycéphale réticulée,Hylidae,"Forêt dégradée, savane et zone urbaine",A,anthropique|foret|littoral|mare|savane,nuit,111111110112,savane-marais|village,trachycephalus-typhonius.webp,C,2
+phyllomedusa-bicolor,Phyllomedusa bicolor,Phylloméduse bicolore,Phyllomedusidae,Forêt mature et dégradée (mare et zone hydromorphe),A,foret|mare,nuit,222222221012,mare-forestiere,phyllomedusa-bicolor.webp,TC,2
+callimedusa-tomopterna,Callimedusa tomopterna,Phylloméduse tigrine,Phyllomedusidae,Forêt mature et dégradée (mare et zone hydromorphe),A,foret|mare,nuit,211211100122,mare-forestiere,callimedusa-tomopterna.webp,C,2
+pithecopus-hypochondrialis,Pithecopus hypochondrialis,Phylloméduse à lèvres blanches,Phyllomedusidae,Savane (mare) et marais,A,littoral|mare|savane,nuit,011000001001,savane-marais,pithecopus-hypochondrialis.webp,R,2
+phyllomedusa-vaillantii,Phyllomedusa vaillantii,Phylloméduse carénée,Phyllomedusidae,Forêt mature et dégradée (mare et zone hydromorphe),A,foret|mare,nuit,221222110122,mare-forestiere,phyllomedusa-vaillantii.webp,C,1
+pristimantis-gutturalis,Pristimantis gutturalis,Hylode à bande gutturale,Craugastoridae,Forêt mature,T,foret,nuit,100000000110,sous-bois-nuit,pristimantis-gutturalis.webp,PF,1
+pristimantis-chiastonotus,Pristimantis chiastonotus,Hylode porte-X,Craugastoridae,Forêt mature et dégradée,T,foret,nuit,222221111122,sous-bois-nuit,pristimantis-chiastonotus.webp,TC,2
+pristimantis-zeuctotylus,Pristimantis zeuctotylus,Hylode zeuctotyle,Craugastoridae,Forêt mature et dégradée,T,foret,nuit,221222112222,sous-bois-nuit,pristimantis-zeuctotylus.webp,TC,2
+pristimantis-inguinalis,Pristimantis inguinalis,Hylode inguinale,Craugastoridae,Forêt mature et dégradée,A,foret,nuit,222210000122,sous-bois-nuit,pristimantis-inguinalis.webp,C,2
+pristimantis-espedeus,Pristimantis espedeus,Hylode des brumes,Craugastoridae,Forêt mature (sommet > 400m),A,foret,nuit,111110000111,,pristimantis-espedeus.webp,R,2
+pristimantis-crepitaculus,Pristimantis crepitaculus,Hylode crépitante,Craugastoridae,Forêt mature,A,foret,nuit,111110000011,sous-bois-nuit,pristimantis-crepitaculus.webp,PF,2
+pristimantis-sp-4,Pristimantis grandoculis,Hylode secrète,Craugastoridae,Forêt mature,A,foret,nuit,110110000110,,pristimantis-sp-4.webp,PF,0
+pristimantis-flavus,Pristimantis flavus,Hylode caquetante,Craugastoridae,Forêt mature (sud-ouest),A,foret,nuit,011100000000,,pristimantis-flavus.webp,TR,1
+pristimantis-fouqueti,Pristimantis fouqueti,Hylode siffleuse,Craugastoridae,Forêt mature,A,foret,nuit,111100000011,sous-bois-nuit,pristimantis-fouqueti.webp,C,1
+eleutherodactylus-johnstonei,Eleutherodactylus johnstonei,Hylode de Johnstone,Eleutherodactylidae,Zone urbaine,T,anthropique,nuit,222222111122,village,eleutherodactylus-johnstonei.webp,C,2
+adenomera-hylaedactyla,Adenomera hylaedactyla,Adénomère des herbes,Leptodactylidae,"Forêt dégradée, savane, zone urbaine et savane-roche",T,anthropique|foret|littoral|mare|savane|savane-roche,nuit,221222211112,savane-marais|village,adenomera-hylaedactyla.webp,C,2
+adenomera-andreae,Adenomera andreae,Adénomère familière,Leptodactylidae,Forêt mature et dégradée,T,foret,jour|nuit,222222111122,sous-bois-nuit|sous-bois-jour,adenomera-andreae.webp,TC,2
+adenomera-heyeri,Adenomera heyeri,Adénomère de Heyer,Leptodactylidae,Forêt mature,T,foret,jour|nuit,111100000011,sous-bois-nuit|sous-bois-jour,adenomera-heyeri.webp,C,2
+engystomops-petersi,Engystomops petersi,Engystomops de Peters,Leptodactylidae,Forêt mature,T,foret,nuit,011000000010,sous-bois-nuit,engystomops-petersi.webp,PF,2
+lithodytes-lineatus,Lithodytes lineatus,Lithodyte rayé,Leptodactylidae,Forêt mature et dégradée,T,foret,nuit,100100000011,sous-bois-nuit,lithodytes-lineatus.webp,C,3
+leptodactylus-petersii,Leptodactylus petersii,Leptodactyle de Peters,Leptodactylidae,Forêt mature et dégradée (zone hydromorphe),T,crique|foret|mare,nuit,221222221012,crique-nuit,leptodactylus-petersii.webp,TC,2
+leptodactylus-fremitus,Leptodactylus fremitus,Leptodactyle grogneur,Leptodactylidae,Forêt mature et dégradée (zone hydromorphe),T,foret|mare,nuit,111211110011,,leptodactylus-fremitus.webp,TC,2
+leptodactylus-nesiotus,Leptodactylus nesiotus,Leptodactyle de Trinidad,Leptodactylidae,"Forêt dégradée, savane et zone urbaine (littoral)",T,anthropique|foret|littoral|mare|savane,nuit,111222110011,savane-marais|village,leptodactylus-nesiotus.webp,C,2
+leptodactylus-intermedius,Leptodactylus intermedius,Leptodactyle à ventre ponctué,Leptodactylidae,Marais (nord-est),T,mare,nuit,000010001000,,leptodactylus-intermedius.webp,TR,1
+leptodactylus-fuscus,Leptodactylus fuscus,Leptodactyle galonné,Leptodactylidae,Savane et zone urbaine (littoral),T,anthropique|littoral|mare|savane,nuit,222222111122,savane-marais|village,leptodactylus-fuscus.webp,TC,2
+leptodactylus-longirostris,Leptodactylus longirostris,Leptodactyle à museau long,Leptodactylidae,Dalles rocheuses et savanes-roches de l’intérieur,T,savane|savane-roche,nuit,001001100011,,leptodactylus-longirostris.webp,R,2
+leptodactylus-macrosternum,Leptodactylus macrosternum,Leptodactyle ocellé,Leptodactylidae,Savane (littoral),T,littoral|mare|savane,nuit,211111000011,savane-marais,leptodactylus-macrosternum.webp,TR,2
+leptodactylus-guianensis,Leptodactylus guianensis,Leptodactyle des Guyanes,Leptodactylidae,Forêt mature et dégradée,T,foret,nuit,120111110121,,leptodactylus-guianensis.webp,C,2
+leptodactylus-rhodomystax,Leptodactylus rhodomystax,Leptodactyle rougeâtre,Leptodactylidae,Forêt mature et dégradée,T,foret,nuit,111211110022,sous-bois-nuit,leptodactylus-rhodomystax.webp,TC,2
+leptodactylus-mystaceus,Leptodactylus mystaceus,Leptodactyle à lèvres blanches,Leptodactylidae,Forêt mature et dégradée,T,foret,nuit,111111100022,sous-bois-nuit,leptodactylus-mystaceus.webp,TC,2
+leptodactylus-knudseni,Leptodactylus knudseni,Leptodactyle de Knudsen,Leptodactylidae,Forêt mature et dégradée,T,foret,nuit,111211100122,sous-bois-nuit,leptodactylus-knudseni.webp,TC,2
+leptodactylus-pentadactylus,Leptodactylus pentadactylus,Leptodactyle géant,Leptodactylidae,Forêt mature et dégradée,T,foret,nuit,111211100122,sous-bois-nuit,leptodactylus-pentadactylus.webp,TC,2
+leptodactylus-myersi,Leptodactylus myersi,Leptodactyle de Myers,Leptodactylidae,Savane-roche,T,savane-roche,nuit,111111210112,,leptodactylus-myersi.webp,PF,2
+leptodactylus-stenodema,Leptodactylus stenodema,Leptodactyle étroit,Leptodactylidae,Forêt mature,T,foret,nuit,111221100111,sous-bois-nuit,leptodactylus-stenodema.webp,C,2
+hydrolaetare-schmidti,Hydrolaetare schmidti,Hydrolétare de Schmidt,Leptodactylidae,Marais (nord-est),Aq,mare,nuit,111212200011,,hydrolaetare-schmidti.webp,R,2
+physalaemus-ephippifer,Physalaemus ephippifer,Physalème fer à cheval,Leptodactylidae,Forêt mature,T,foret,nuit,100000000000,,physalaemus-ephippifer.webp,TR,1
+elachistocleis-surinamensis,Elachistocleis surinamensis,Elachistocle du Suriname,Microhylidae,"Savane, pâturage, zone ouverte dégradée et zone urbaine (littoral)",T,anthropique|littoral|mare|savane,nuit,111122000022,savane-marais|village,elachistocleis-surinamensis.webp,C,2
+chiasmocleis-shudikarensis,Chiasmocleis shudikarensis,Chiasmocle de Shudikar,Microhylidae,Forêt mature (mare),T,foret|mare,nuit,110111000122,mare-forestiere,chiasmocleis-shudikarensis.webp,C,2
+chiasmocleis-haddadi,Chiasmocleis haddadi,Chiasmocle de Kotika,Microhylidae,Forêt mature (mare),T,foret|mare,nuit,100100000000,,chiasmocleis-haddadi.webp,TR,2
+chiasmocleis-jacki,Chiasmocleis jacki,Chiasmocle de Jacki,Microhylidae,,,,nuit,,,,,2
+chiasmocleis-hudsoni,Chiasmocleis hudsoni,Chiasmocle minuscule,Microhylidae,Forêt mature (mare),T,foret|mare,nuit,000100000011,mare-forestiere,chiasmocleis-hudsoni.webp,R,2
+synapturanus-zombie,Synapturanus zombie,Grenouille-taupe étoilée,Microhylidae,Forêt mature,T,foret,nuit,100000000121,sous-bois-nuit,synapturanus-zombie.webp,R,2
+synapturanus-mirandaribeiroi,Synapturanus mirandaribeiroi,Grenouille-taupe du Sud,Microhylidae,Forêt mature (sud-ouest),T,foret,nuit,010000000000,,synapturanus-mirandaribeiroi.webp,TR,1
+otophryne-pyburni,Otophryne aff. robusta,Otophryne hurlante,Microhylidae,Forêt mature (crique et zone hydromorphe),T,crique|foret|mare,nuit,112111000011,crique-nuit,otophryne-pyburni.webp,C,2
+hamptophryne-boliviana,Hamptophryne boliviana,Hamptophryne de Guyane,Microhylidae,Forêt mature (mare),T,foret|mare,nuit,011000000000,mare-forestiere,hamptophryne-boliviana.webp,PF,2
+ctenophryne-geayi,Ctenophryne geayi,Cténophryne de Guyane,Microhylidae,Forêt mature (mare),T,foret|mare,nuit,010000000010,,ctenophryne-geayi.webp,R,1
+lithobates-palmipes,Lithobates palmipes,Grenouille de l'Amazone,Ranidae,Foret mature (bord de fleuve - ouest),T,crique|foret,nuit,110000000011,,lithobates-palmipes.webp,PF,1
+atelopus-flavescens,Atelopus flavescens,Atélope de Guyane,Bufonidae,Forêt mature (bord de crique),T,crique|foret,jour,222222111122,crique-jour,atelopus-flavescens.webp,C,2
+atelopus-hoogmoedi,Atelopus hoogmoedi,Atélope d'Hoogmoed,Bufonidae,Forêt mature (bord de crique - sud),T,crique|foret,jour,000100100000,crique-jour,atelopus-hoogmoedi.webp,R,2
+amazophrynella-sp-1,Amazophrynella sp. 1,Amazophrynelle su Sud,Bufonidae,Forêt mature,T,foret,jour,000000000000,,amazophrynella-sp-1.webp,TR,0
+amazophrynella-teko,Amazophrynella teko,Amazophrynelle des Tekos,Bufonidae,Forêt mature,T,foret,jour,001100000001,,amazophrynella-teko.webp,PF,1
+rhaebo-guttatus,Rhaebo guttatus,Crapaud tacheté,Bufonidae,Forêt mature (bord de crique et de fleuve),T,crique|foret,nuit,121211000011,crique-nuit,rhaebo-guttatus.webp,TC,2
+rhinella-lescurei,Rhinella lescurei,Crapaud de Lescure,Bufonidae,Forêt mature,T,foret,nuit,001100000010,,rhinella-lescurei.webp,PF,2
+rhinella-castaneotica,Rhinella guianensis,Crapaud feuille,Bufonidae,Forêt mature et dégradée,T,foret,nuit,221222211122,,rhinella-castaneotica.webp,TC,2
+rhinella-margaritifera,Rhinella margaritifera,Crapaud perlé,Bufonidae,Forêt mature et dégradée,T,foret,nuit,221222211122,sous-bois-nuit,rhinella-margaritifera.webp,TC,2
+rhinella-martyi,Rhinella martyi,Crapaud de Marty,Bufonidae,Forêt mature (sud),T,foret,nuit,101100000000,,rhinella-martyi.webp,R,2
+rhinella-sp-1,Rhinella latebrosa,Crapaud d'Itoupé,Bufonidae,Forêt mature,T,foret,nuit,100000000000,,rhinella-sp-1.webp,TR,0
+rhinella-marina,Rhinella marina,Crapaud bœuf,Bufonidae,"Forêt mature et dégradée, pâturage, zone ouverte dégradée et urbaine",T,anthropique|foret|savane,nuit,222222211122,village,rhinella-marina.webp,TC,2
+rhinella-merianae,Rhinella merianae,Crapaud granuleux,Bufonidae,"Savane, pâturage et zone ouverte dégradée (littoral)",T,littoral|mare|savane,nuit,111111100011,savane-marais,rhinella-merianae.webp,C,2
+ceratophrys-cornuta,Ceratophrys cornuta,Cératophrys cornu,Ceratophryidae,Forêt mature (mare),T,foret|mare,nuit,010100000022,mare-forestiere,ceratophrys-cornuta.webp,PF,2
+pipa-pipa,Pipa pipa,Pipa américaine,Pipidae,Eau stagnante,Aq,mare,nuit,222222111112,,pipa-pipa.webp,C,1
+pipa-aspera,Pipa aspera,Pipa rugueuse,Pipidae,Eau stagnante,Aq,mare,nuit,000110000000,,pipa-aspera.webp,PF,2
+pipa-snethlageae,Pipa snethlageae,Pipa molle,Pipidae,Eau stagnante (nord-est),Aq,mare,nuit,001000000000,,pipa-snethlageae.webp,TR,1
+scarthyla-goinorum,Scarthyla goinorum,Rainette élancée,Hylidae,Forêt mature (zone hydromorphe du nord-est),T,foret|mare,nuit,000000000001,,scarthyla-goinorum.webp,TR,1

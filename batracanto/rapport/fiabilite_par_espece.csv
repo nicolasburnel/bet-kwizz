@@ -1,0 +1,125 @@
+nom,id,n_enreg,ntest,top1,top3,fiabilite,confondue_avec
+Boana diabolica,boana-diabolica,4,4.0,1.0,1.0,bonne,
+Eleutherodactylus johnstonei,eleutherodactylus-johnstonei,4,4.0,1.0,1.0,bonne,
+Hyalinobatrachium kawense,hyalinobatrachium-kawense,6,6.0,1.0,1.0,bonne,
+Leptodactylus longirostris,leptodactylus-longirostris,5,5.0,1.0,1.0,bonne,
+Pristimantis inguinalis,pristimantis-inguinalis,4,4.0,1.0,1.0,bonne,
+Otophryne aff. robusta,otophryne-pyburni,12,12.0,0.95,0.97,bonne,"Anomaloglossus baeobatrachus, Boana multifasciata"
+Rhinella lescurei,rhinella-lescurei,6,6.0,0.94,1.0,bonne,Adenomera andreae
+Allobates granti,allobates-granti,27,27.0,0.94,0.99,bonne,"Ameerega hahneli, Anomaloglossus baeobatrachus"
+Dendropsophus aff. amicorum,dendropsophus-aff-amicorum,19,19.0,0.93,0.97,bonne,"Atelopus flavescens, Allobates granti, Boana cinerascens"
+Leptodactylus nesiotus,leptodactylus-nesiotus,5,5.0,0.93,1.0,bonne,Leptodactylus pentadactylus
+Allobates femoralis,allobates-femoralis,26,26.0,0.93,0.98,bonne,"Adenomera andreae, Allobates granti, Adenomera heyeri"
+Leptodactylus guianensis,leptodactylus-guianensis,4,4.0,0.92,1.0,bonne,Ctenophryne geayi
+Rhinella marina,rhinella-marina,11,11.0,0.91,0.97,bonne,Leptodactylus mystaceus
+Ceratophrys cornuta,ceratophrys-cornuta,6,6.0,0.9,1.0,bonne,"Trachycephalus coriaceus, Trachycephalus resinifictrix"
+Pristimantis espedeus,pristimantis-espedeus,27,27.0,0.9,0.93,bonne,"Adenomera heyeri, Adenomera andreae, Allobates femoralis"
+Hyalinobatrachium cappellei,hyalinobatrachium-cappellei,20,20.0,0.9,0.98,bonne,"Boana ornatissima, Hyalinobatrachium iaspidiense, Boana cinerascens"
+Adenomera andreae,adenomera-andreae,27,27.0,0.89,0.96,bonne,"Pristimantis espedeus, Adenomera heyeri, Anomaloglossus baeobatrachus"
+Anomaloglossus baeobatrachus,anomaloglossus-baeobatrachus,27,27.0,0.89,0.94,bonne,"Adenomera andreae, Ameerega hahneli, Allobates femoralis"
+Dendropsophus walfordi,dendropsophus-walfordi,6,6.0,0.89,1.0,bonne,"Dendropsophus gaucheri, Dendropsophus minusculus"
+Leptodactylus mystaceus,leptodactylus-mystaceus,11,11.0,0.89,0.92,bonne,"Chiasmocleis jacki, Elachistocleis surinamensis"
+Adenomera hylaedactyla,adenomera-hylaedactyla,7,7.0,0.86,0.86,bonne,"Rhinella marina, Scinax ruber"
+Rhinella margaritifera,rhinella-margaritifera,7,7.0,0.86,1.0,bonne,"Hyalinobatrachium cappellei, Rhinella martyi, Scinax ruber"
+Ameerega hahneli,ameerega-hahneli,26,26.0,0.85,0.96,bonne,"Adenomera andreae, Anomaloglossus baeobatrachus, Adenomera hylaedactyla"
+Anomaloglossus surinamensis,anomaloglossus-surinamensis,6,6.0,0.83,0.89,bonne,"Boana multifasciata, Synapturanus mirandaribeiroi"
+Osteocephalus leprieurii,osteocephalus-leprieurii,5,5.0,0.83,1.0,bonne,Boana cinerascens
+Ctenophryne geayi,ctenophryne-geayi,7,7.0,0.81,0.9,bonne,"Rhinella merianae, Chiasmocleis shudikarensis"
+Adenomera heyeri,adenomera-heyeri,19,19.0,0.81,0.95,bonne,"Adenomera andreae, Atelopus flavescens, Pristimantis espedeus"
+Leptodactylus fuscus,leptodactylus-fuscus,11,11.0,0.81,0.89,bonne,"Otophryne aff. robusta, Trachycephalus resinifictrix, Dendropsophus minusculus"
+Chiasmocleis jacki,chiasmocleis-jacki,5,5.0,0.8,1.0,bonne,"Trachycephalus resinifictrix, Boana ornatissima"
+Boana boans,boana-boans,26,26.0,0.78,0.93,bonne,"Rhaebo guttatus, Pristimantis zeuctotylus, Dendropsophus leucophyllatus"
+Boana cinerascens,boana-cinerascens,12,12.0,0.77,0.85,bonne,"Callimedusa tomopterna, Rhaebo guttatus, Boana multifasciata"
+Trachycephalus resinifictrix,trachycephalus-resinifictrix,12,12.0,0.77,0.85,bonne,"Boana raniceps, Hyalinobatrachium taylori, Trachycephalus hadroceps"
+Sphaenorhynchus lacteus,sphaenorhynchus-lacteus,11,11.0,0.76,1.0,bonne,"Pithecopus hypochondrialis, Scinax ruber, Boana punctata"
+Boana raniceps,boana-raniceps,8,8.0,0.75,0.83,bonne,"Leptodactylus stenodema, Trachycephalus resinifictrix"
+Hyalinobatrachium mondolfii,hyalinobatrachium-mondolfii,4,4.0,0.75,0.83,bonne,Boana cinerascens
+Leptodactylus rhodomystax,leptodactylus-rhodomystax,10,10.0,0.73,0.83,bonne,"Adenomera andreae, Vitreorana ritae, Boana multifasciata"
+Pithecopus hypochondrialis,pithecopus-hypochondrialis,6,6.0,0.72,0.83,bonne,"Leptodactylus stenodema, Sphaenorhynchus lacteus, Callimedusa tomopterna"
+Dendropsophus gaucheri,dendropsophus-gaucheri,8,8.0,0.71,0.79,bonne,"Rhinella marina, Scinax ruber, Trachycephalus resinifictrix"
+Boana multifasciata,boana-multifasciata,8,8.0,0.7,0.81,bonne,"Boana punctata, Pithecopus hypochondrialis, Elachistocleis surinamensis"
+Boana punctata,boana-punctata,9,9.0,0.7,0.87,bonne,"Dendropsophus walfordi, Boana boans, Boana cinerascens"
+Boana semilineata,boana-semilineata,7,7.0,0.67,0.96,bonne,"Dendropsophus aff. amicorum, Boana cinerascens, Scinax cynocephalus"
+Chiasmocleis hudsoni,chiasmocleis-hudsoni,4,4.0,0.67,0.92,bonne,"Teratohyla midas, Anomaloglossus baeobatrachus, Cochranella geijskesi"
+Dendropsophus counani,dendropsophus-counani,4,4.0,0.67,0.83,bonne,"Dendropsophus aff. amicorum, Dendropsophus melanargyreus, Leptodactylus petersii"
+Osteocephalus oophagus,osteocephalus-oophagus,26,26.0,0.67,0.86,bonne,"Boana boans, Pristimantis espedeus, Ctenophryne geayi"
+Atelopus flavescens,atelopus-flavescens,26,26.0,0.64,0.81,bonne,"Atelopus hoogmoedi, Chiasmocleis haddadi, Adenomera andreae"
+Trachycephalus hadroceps,trachycephalus-hadroceps,13,13.0,0.62,0.76,bonne,"Osteocephalus leprieurii, Pristimantis espedeus, Scinax ruber"
+Chiasmocleis haddadi,chiasmocleis-haddadi,13,13.0,0.62,0.82,bonne,"Atelopus flavescens, Leptodactylus rhodomystax"
+Leptodactylus stenodema,leptodactylus-stenodema,12,12.0,0.61,0.75,bonne,"Leptodactylus pentadactylus, Trachycephalus resinifictrix, Boana raniceps"
+Leptodactylus pentadactylus,leptodactylus-pentadactylus,9,9.0,0.33,0.48,faible,"Leptodactylus stenodema, Leptodactylus mystaceus, Scinax ruber"
+Osteocephalus taurinus,osteocephalus-taurinus,4,4.0,0.33,0.4,faible,"Boana boans, Boana cinerascens, Osteocephalus cabrerai"
+Scinax x-signatus,scinax-x-signatus,5,5.0,0.2,0.27,faible,"Scinax ruber, Trachycephalus typhonius, Boana cinerascens"
+Trachycephalus coriaceus,trachycephalus-coriaceus,4,4.0,0.2,0.47,faible,"Trachycephalus typhonius, Boana multifasciata, Ceratophrys cornuta"
+Hyalinobatrachium taylori,hyalinobatrachium-taylori,3,3.0,0.11,0.22,faible,"Boana ornatissima, Boana cinerascens, Hyalinobatrachium mondolfii"
+Boana courtoisae,boana-courtoisae,2,2.0,0.0,0.0,faible,"Boana boans, Boana punctata, Pristimantis zeuctotylus"
+Boana ornatissima,boana-ornatissima,3,3.0,0.0,0.0,faible,"Leptodactylus petersii, Chiasmocleis jacki, Hyalinobatrachium iaspidiense"
+Callimedusa tomopterna,callimedusa-tomopterna,2,2.0,0.0,0.0,faible,"Pithecopus hypochondrialis, Boana cinerascens"
+Cochranella geijskesi,cochranella-geijskesi,3,3.0,0.0,0.11,faible,"Lithodytes lineatus, Hyalinobatrachium cappellei, Chiasmocleis shudikarensis"
+Hyalinobatrachium iaspidiense,hyalinobatrachium-iaspidiense,2,2.0,0.0,0.17,faible,"Synapturanus mirandaribeiroi, Boana cinerascens, Engystomops petersi"
+Hyalinobatrachium sp. 1,hyalinobatrachium-sp-1,2,2.0,0.0,0.33,faible,"Hyalinobatrachium mondolfii, Dendropsophus counani, Anomaloglossus degranvillei"
+Hyalinobatrachium tricolor,hyalinobatrachium-tricolor,2,2.0,0.0,0.0,faible,"Hyalinobatrachium sp. 1, Anomaloglossus baeobatrachus"
+Leptodactylus fremitus,leptodactylus-fremitus,2,2.0,0.0,0.0,faible,"Trachycephalus hadroceps, Lithodytes lineatus, Leptodactylus mystaceus"
+Leptodactylus macrosternum,leptodactylus-macrosternum,3,3.0,0.0,0.0,faible,"Leptodactylus fuscus, Trachycephalus typhonius, Boana semilineata"
+Lithobates palmipes,lithobates-palmipes,2,2.0,0.0,0.0,faible,"Pristimantis inguinalis, Boana calcarata, Boana punctata"
+Pristimantis crepitaculus,pristimantis-crepitaculus,3,3.0,0.0,0.25,faible,"Leptodactylus stenodema, Anomaloglossus baeobatrachus, Pristimantis zeuctotylus"
+Rhinella martyi,rhinella-martyi,2,2.0,0.0,0.0,faible,Rhinella margaritifera
+Scinax jolyi,scinax-jolyi,2,2.0,0.0,0.0,faible,"Hamptophryne boliviana, Ctenophryne geayi, Leptodactylus fuscus"
+Scinax proboscideus,scinax-proboscideus,2,2.0,0.0,0.0,faible,"Ctenophryne geayi, Dendropsophus leali, Dendrobates tinctorius"
+Amazophrynella teko,amazophrynella-teko,1,,,,faible,
+Anomaloglossus degranvillei,anomaloglossus-degranvillei,1,,,,faible,
+Anomaloglossus dewynteri,anomaloglossus-dewynteri,1,,,,faible,
+Anomaloglossus mitaraka,anomaloglossus-mitaraka,1,,,,faible,
+Dendrobates tinctorius,dendrobates-tinctorius,1,,,,faible,
+Dendropsophus aff. mathiassoni,dendropsophus-aff-mathiassoni,1,,,,faible,
+Osteocephalus cabrerai,osteocephalus-cabrerai,1,,,,faible,
+Phyllomedusa vaillantii,phyllomedusa-vaillantii,1,,,,faible,
+Pipa aspera,pipa-aspera,1,,,,faible,
+Pipa snethlageae,pipa-snethlageae,1,,,,faible,
+Pristimantis flavus,pristimantis-flavus,1,,,,faible,
+Pristimantis fouqueti,pristimantis-fouqueti,1,,,,faible,
+Rhinella merianae,rhinella-merianae,1,,,,faible,
+Scarthyla goinorum,scarthyla-goinorum,1,,,,faible,
+Scinax aff. ruberoculatus,scinax-aff-ruberoculatus,1,,,,faible,
+Scinax cf. cruentomma,scinax-sp-1,1,,,,faible,
+Scinax sp. 3,scinax-sp-3,1,,,,faible,
+Osteocephalus helenae,osteocephalus-helenae,3,3.0,1.0,1.0,moyenne,
+Ranitomeya variabilis,ranitomeya-variabilis,3,3.0,1.0,1.0,moyenne,
+Hydrolaetare schmidti,hydrolaetare-schmidti,2,2.0,0.78,1.0,moyenne,Pristimantis espedeus
+Allobates ripicolus,allobates-ripicolus,2,2.0,0.67,1.0,moyenne,"Adenomera andreae, Allobates granti"
+Engystomops petersi,engystomops-petersi,3,3.0,0.67,0.67,moyenne,Osteocephalus oophagus
+Synapturanus zombie,synapturanus-zombie,3,3.0,0.67,1.0,moyenne,Synapturanus mirandaribeiroi
+Scinax ruber,scinax-ruber,11,11.0,0.58,0.83,moyenne,"Scinax boesemani, Scinax x-signatus, Boana cinerascens"
+Dendropsophus minusculus,dendropsophus-minusculus,7,7.0,0.57,0.86,moyenne,"Leptodactylus fuscus, Dendropsophus walfordi, Dendropsophus gaucheri"
+Elachistocleis surinamensis,elachistocleis-surinamensis,2,2.0,0.56,1.0,moyenne,"Rhinella merianae, Boana boans"
+Trachycephalus typhonius,trachycephalus-typhonius,8,8.0,0.54,0.79,moyenne,"Boana cinerascens, Boana raniceps, Ameerega hahneli"
+Boana calcarata,boana-calcarata,4,4.0,0.53,0.8,moyenne,"Hyalinobatrachium cappellei, Boana ornatissima, Dendropsophus leucophyllatus"
+Vitreorana ritae,vitreorana-ritae,5,5.0,0.53,0.6,moyenne,"Pristimantis espedeus, Leptodactylus rhodomystax, Boana boans"
+Leptodactylus petersii,leptodactylus-petersii,6,6.0,0.52,0.67,moyenne,"Boana ornatissima, Boana cinerascens, Hyalinobatrachium cappellei"
+Allophryne ruthveni,allophryne-ruthveni,6,6.0,0.5,0.5,moyenne,"Anomaloglossus baeobatrachus, Boana cinerascens, Hyalinobatrachium cappellei"
+Dendropsophus leucophyllatus,dendropsophus-leucophyllatus,5,5.0,0.5,0.67,moyenne,"Scinax boesemani, Sphaenorhynchus lacteus, Boana raniceps"
+Leptodactylus intermedius,leptodactylus-intermedius,2,2.0,0.5,0.83,moyenne,"Ameerega hahneli, Pristimantis crepitaculus, Rhinella merianae"
+Lithodytes lineatus,lithodytes-lineatus,4,4.0,0.5,0.5,moyenne,"Boana boans, Leptodactylus fremitus, Trachycephalus coriaceus"
+Scinax cynocephalus,scinax-cynocephalus,8,8.0,0.5,0.62,moyenne,"Boana multifasciata, Boana boans, Atelopus flavescens"
+Leptodactylus knudseni,leptodactylus-knudseni,6,6.0,0.48,0.71,moyenne,"Leptodactylus mystaceus, Boana cinerascens, Trachycephalus resinifictrix"
+Pristimantis zeuctotylus,pristimantis-zeuctotylus,7,7.0,0.48,0.57,moyenne,"Rhinella margaritifera, Pristimantis inguinalis, Boana courtoisae"
+Rhaebo guttatus,rhaebo-guttatus,10,10.0,0.42,0.67,moyenne,"Boana boans, Trachycephalus hadroceps, Trachycephalus resinifictrix"
+Pseudis paradoxa,pseudis-paradoxa,3,3.0,0.42,0.75,moyenne,"Rhinella guianensis, Atelopus flavescens, Boana dentei"
+Phyllomedusa bicolor,phyllomedusa-bicolor,4,4.0,0.4,0.87,moyenne,"Rhinella marina, Engystomops petersi, Hyalinobatrachium kawense"
+Hamptophryne boliviana,hamptophryne-boliviana,6,6.0,0.39,0.67,moyenne,"Dendropsophus counani, Trachycephalus resinifictrix, Leptodactylus petersii"
+Anomaloglossus blanci,anomaloglossus-blanci,2,2.0,0.33,0.67,moyenne,"Anomaloglossus surinamensis, Hyalinobatrachium cappellei"
+Boana xerophylla,boana-xerophylla,4,4.0,0.33,0.75,moyenne,"Dendropsophus aff. amicorum, Boana boans, Osteocephalus oophagus"
+Chiasmocleis shudikarensis,chiasmocleis-shudikarensis,4,4.0,0.33,0.67,moyenne,"Ctenophryne geayi, Allophryne ruthveni, Leptodactylus fuscus"
+Rhinella guianensis,rhinella-castaneotica,4,4.0,0.33,0.75,moyenne,"Rhinella margaritifera, Pseudis paradoxa, Dendropsophus aff. amicorum"
+Scinax boesemani,scinax-boesemani,8,8.0,0.29,0.75,moyenne,"Scinax ruber, Boana cinerascens, Boana boans"
+Dendropsophus melanargyreus,dendropsophus-melanargyreus,5,5.0,0.27,0.6,moyenne,"Ceratophrys cornuta, Scinax ruber, Leptodactylus rhodomystax"
+Synapturanus mirandaribeiroi,synapturanus-mirandaribeiroi,5,5.0,0.27,0.53,moyenne,"Synapturanus zombie, Rhaebo guttatus, Trachycephalus typhonius"
+Atelopus hoogmoedi,atelopus-hoogmoedi,2,2.0,0.17,0.67,moyenne,"Atelopus flavescens, Anomaloglossus baeobatrachus"
+Teratohyla midas,teratohyla-midas,2,2.0,0.17,0.5,moyenne,"Cochranella geijskesi, Hyalinobatrachium mondolfii, Trachycephalus resinifictrix"
+Leptodactylus myersi,leptodactylus-myersi,2,2.0,0.11,0.78,moyenne,"Leptodactylus pentadactylus, Leptodactylus stenodema, Trachycephalus resinifictrix"
+Dendropsophus leali,dendropsophus-leali,4,4.0,0.08,0.67,moyenne,"Dendropsophus gaucheri, Hamptophryne boliviana, Pristimantis zeuctotylus"
+Pristimantis chiastonotus,pristimantis-chiastonotus,3,3.0,0.08,0.67,moyenne,"Adenomera andreae, Boana cinerascens, Trachycephalus hadroceps"
+Boana dentei,boana-dentei,5,5.0,0.0,0.53,moyenne,"Trachycephalus resinifictrix, Sphaenorhynchus lacteus, Boana ornatissima"
+Physalaemus ephippifer,physalaemus-ephippifer,2,2.0,0.0,0.5,moyenne,"Boana cinerascens, Leptodactylus fuscus, Trachycephalus resinifictrix"
+Pipa pipa,pipa-pipa,2,2.0,0.0,0.5,moyenne,"Pristimantis espedeus, Scinax x-signatus, Atelopus flavescens"
+Pristimantis gutturalis,pristimantis-gutturalis,2,2.0,0.0,0.5,moyenne,"Pristimantis zeuctotylus, Allobates granti, Adenomera heyeri"

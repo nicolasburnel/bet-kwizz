@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Batracanto — chants d'anoures de Guyane</title>
+<meta name="description" content="Reconnaissance hors connexion des chants de grenouilles et crapauds de Guyane">
+<meta name="theme-color" content="#0d1f17">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/style.css?v=3">
+</head>
+<body>
+<header class="top">
+  <img src="icons/icon.svg" alt="" class="logo">
+  <div><h1>Batracanto</h1><small>Chants d'anoures de Guyane</small></div>
+  <span id="netstate" class="netstate"></span>
+</header>
+
+<nav class="tabs">
+  <button data-tab="ecoute" class="on">Écouter</button>
+  <button data-tab="especes">Espèces</button>
+  <button data-tab="carnet">Carnet</button>
+  <button data-tab="apropos">À propos</button>
+</nav>
+
+<main>
+<section id="tab-ecoute" class="tab on">
+  <div id="loading" class="card loading"><div class="spin"></div><span>Préparation du modèle…</span><div class="bar"><i id="loadbar"></i></div></div>
+
+  <div class="card ctx">
+    <div class="ctxrow">
+      <button id="btn-gps" class="chip" title="Utiliser ma position GPS">📍 <span id="loc-txt">Guyane entière</span></button>
+      <span class="chip ghost" id="when-txt"></span>
+    </div>
+    <div class="ctxrow habs" id="habs"></div>
+    <label class="tog"><input type="checkbox" id="use-prior" checked> Tenir compte du lieu, du mois, de l'heure et du milieu</label>
+    <label class="sens">Sensibilité <input type="range" id="sens" min="0" max="1" step="0.05"> <small id="sens-v"></small></label>
+  </div>
+
+  <div class="card listen">
+    <canvas id="spec" height="160"></canvas>
+    <div class="controls">
+      <button id="btn-rec" class="big" disabled><span class="dot"></span><b>Écouter</b> <small id="rec-time"></small></button>
+      <button id="btn-save" class="btn2" hidden title="Télécharger les 30 dernières secondes">💾 Garder 30 s</button>
+      <label class="btn2 off" id="lbl-file">📂 Analyser un fichier<input type="file" id="file" accept="audio/*,video/*,.wav,.mp3,.m4a,.flac,.ogg" hidden></label>
+      <button id="btn-stopfile" class="btn2" hidden>■ Stop</button>
+    </div>
+    <div class="status" id="status">Chargement…</div>
+  </div>
+
+  <div id="now" class="now"></div>
+
+  <div class="card">
+    <div class="hd"><b>Espèces entendues <small id="n-res" class="muted"></small></b><button id="btn-clear" class="link">Effacer</button></div>
+    <div id="results" class="results"><p class="empty">Rien pour l'instant. Lance une écoute ou analyse un enregistrement.</p></div>
+  </div>
+  <div class="card" id="timeline-card" hidden>
+    <div class="hd"><b>Chronologie du fichier</b><small id="tl-name"></small></div>
+    <div id="timeline" class="timeline"></div>
+  </div>
+</section>
+
+<section id="tab-especes" class="tab">
+  <div class="card"><input id="q" type="search" placeholder="Chercher une espèce, une famille…">
+    <label class="tog" style="margin-top:8px"><input type="checkbox" id="here"> Seulement les espèces probables ici et maintenant</label><p class="muted" id="sp-count"></p>
+    <button id="btn-media" class="btn2 sm">⬇ Préparer pour le terrain : photos et chants hors connexion (~40 Mo)</button></div>
+  <div id="splist" class="splist"></div>
+</section>
+
+<section id="tab-carnet" class="tab">
+  <div class="card"><div class="hd"><b>Carnet d'écoutes</b><span><button id="btn-csv" class="btn2 sm">⬇ CSV</button> <button id="btn-clearlog" class="link">Effacer</button></span></div>
+  <p class="muted">Chaque écoute ou fichier analysé est gardé ici, sur ton appareil. L'export CSV s'ouvre dans un tableur pour saisir tes données (Faune-Guyane, iNaturalist…) après vérification.</p></div>
+  <div id="log"></div>
+</section>
+
+<section id="tab-apropos" class="tab">
+  <div class="card prose" id="apropos"></div>
+</section>
+</main>
+
+<div id="sheet" class="sheet" hidden><div class="sheet-in"><button class="x" id="sheet-x">✕</button><div id="sheet-c"></div></div></div>
+<script type="module" src="js/app.js?v=3"></script>
+</body>
+</html>
