@@ -1,0 +1,16 @@
+name: Batracanto — répartition iNaturalist
+on: workflow_dispatch
+permissions: { contents: write }
+jobs:
+  grille:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: python tools/batracanto/inat_grid.py
+      - run: |
+          git config user.name "bet-kwizz-bot"; git config user.email "bot@users.noreply.github.com"
+          git checkout --orphan batracanto-inat; git rm -rf --cached . -q; git add xc/grille.json
+          git commit -qm "Batracanto : répartition iNat"; git push -f origin batracanto-inat
