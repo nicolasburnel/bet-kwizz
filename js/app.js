@@ -128,7 +128,7 @@ const mastered = id => { const s = Store.d.sp[id]; return s && s.ok >= 3 && s.ok
 const toReview = id => { const s = Store.d.sp[id]; return s && s.ko > 0 && s.ko >= s.ok; };
 
 /* ================= données ================= */
-let SP = [], BY = {}, CARTE = null;
+let PRES_CHOIX = {}, SP = [], BY = {}, CARTE = null;
 const GD = {}, GLOAD = {};
 let SONS = null;
 const inatImg = (id, ext, size = 'medium') => `https://inaturalist-open-data.s3.amazonaws.com/photos/${id}/${size}.${ext}`;
@@ -149,6 +149,7 @@ async function loadBase() {
   if (avecPhoto) { const ok = new Set(avecPhoto); SP = SP.filter(s => s.loc.length || ok.has(s.id)); }
   for (const s of SP) BY[s.id] = s;
   // photos de présentation choisies (libres, ou avec l'accord de l'auteur)
+  try { PRES_CHOIX = await fetch('data/photo_pres.json', { cache: 'no-cache' }).then(r => r.json()); } catch (e) { }
   try { const em = await fetch('data/emblemes.json', { cache: 'no-cache' }).then(r => r.json()); for (const [g, e] of Object.entries(em)) if (GBY[g] && (e.ok || e.autorise) && e.u) GBY[g].img = { u: e.u, by: e.by, lic: e.lic, sp: e.sp, pos: e.pos }; } catch (e) { }
 }
 function guideCredit(r) { const m = /photos : (.*)$/.exec(r.source || ''); return m ? '© ' + m[1] + ' (guide Micrathena de Guyane)' : r.source; }
@@ -173,7 +174,9 @@ function enrich(s, d) {
     : { u: inatImg(x[0], x[1]), sm: inatImg(x[0], x[1], 'small'), by: cleanBy(x[3]), lic: x[4], link: 'https://www.inaturalist.org/observations/' + x[2], horsGF: x[5] !== undefined };
   const loc = s.loc.map(p => ({ ...p, sm: p.u }));
   if (s.g === 'amphibiens' && !s.noinat && d) {   // amphibiens : d'abord les plus belles photos iNat de Guyane, le guide en dernier
-    const gf = d.q.filter(x => x[5] === undefined).slice(0, 8).map(x => toP(x, false));
+    const want = PRES_CHOIX[s.id], qq = d.q.filter(x => x[5] === undefined);
+    if (want) qq.sort((a, b) => (b[0] === want) - (a[0] === want));
+    const gf = qq.slice(0, 8).map(x => toP(x, false));
     s.pres = gf.length ? [...gf, ...loc] : [...d.ph.map(x => toP(x, true)), ...loc];
   } else s.pres = s.noinat ? loc : [...loc, ...(d ? d.ph.map(x => toP(x, true)) : [])];
   s.quizPh = s.noinat ? loc : [...loc, ...(d ? d.q.map(x => toP(x, false)) : [])];
@@ -200,8 +203,8 @@ function bannerPhotos(g, n = 6) {
   const sps = SP.filter(s => s.g === g.id && s.d && s.d.ph.length && s.id !== g.emb).sort((a, b) => b.nObs - a.nObs);
   for (const s of sps) {
     if (seen.has(s.fam) && sps.length > 20) continue; seen.add(s.fam);
-    const p0 = s.pres && s.pres[0] && !s.pres[0].local ? s.pres[0] : null, x = s.d.ph[0];
-    out.push({ u: p0 ? p0.u : inatImg(x[0], x[1]), sp: s.nom }); if (out.length >= n) break;
+    if (s.id === 'ranitomeya-variabilis') continue;   // photo par défaut iNat : forme absente de Guyane
+    const x = s.d.ph[0]; out.push({ u: inatImg(x[0], x[1]), sp: s.nom }); if (out.length >= n) break;
   }
   return out;
 }
@@ -500,8 +503,9 @@ const MARE_N = { decouverte: 2, inter: 3, expert: 4, maitre: 6 };
 const MARE_ROUNDS = 5;
 async function loadAmb() {
   if (AMB) return AMB;
+  await loadGroup('amphibiens');   // les chants des espèces doivent être prêts avant de composer les mares
   const t = await fetch('data/ambiances.csv').then(r => r.text()).catch(() => '');
-  AMB = t ? parseCSV(t).map(r => ({ id: r.id, per: r.periode, nom: r.nom, desc: r.description, ids: list(r.especes).filter(id => BY[id] && BY[id].sons.length) })) : [];
+  AMB = t ? parseCSV(t).map(r => ({ id: r.id, per: r.periode, nom: r.nom, desc: r.description, ids: list(r.especes).filter(id => BY[id] && (BY[id].sons || []).length) })) : [];
   return AMB;
 }
 const Mix = {
