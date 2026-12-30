@@ -172,7 +172,10 @@ function enrich(s, d) {
     ? { u: inatImg(x[0], x[1]), sm: inatImg(x[0], x[1], 'small'), by: cleanBy(x[2]), lic: x[3], link: x[4] ? 'https://www.inaturalist.org/observations/' + x[4] : '' }
     : { u: inatImg(x[0], x[1]), sm: inatImg(x[0], x[1], 'small'), by: cleanBy(x[3]), lic: x[4], link: 'https://www.inaturalist.org/observations/' + x[2], horsGF: x[5] !== undefined };
   const loc = s.loc.map(p => ({ ...p, sm: p.u }));
-  s.pres = s.noinat ? loc : [...loc, ...(d ? d.ph.map(x => toP(x, true)) : [])];
+  if (s.g === 'amphibiens' && !s.noinat && d) {   // amphibiens : d'abord les plus belles photos iNat de Guyane, le guide en dernier
+    const gf = d.q.filter(x => x[5] === undefined).slice(0, 8).map(x => toP(x, false));
+    s.pres = gf.length ? [...gf, ...loc] : [...d.ph.map(x => toP(x, true)), ...loc];
+  } else s.pres = s.noinat ? loc : [...loc, ...(d ? d.ph.map(x => toP(x, true)) : [])];
   s.quizPh = s.noinat ? loc : [...loc, ...(d ? d.q.map(x => toP(x, false)) : [])];
   if (!s.quizPh.length) s.quizPh = s.pres;
   s.sons = s.g === 'oiseaux' ? ((SONS && SONS[s.id]) || []).map(x => ({ u: x[0], by: x[1], lic: x[2], xc: x[3], type: x[4], pays: x[5], dur: x[6] }))
@@ -196,8 +199,9 @@ function bannerPhotos(g, n = 6) {
   const gi = g.img; if (gi) { out.push({ u: gi.u, pos: gi.pos }); }
   const sps = SP.filter(s => s.g === g.id && s.d && s.d.ph.length && s.id !== g.emb).sort((a, b) => b.nObs - a.nObs);
   for (const s of sps) {
-    const x = s.d.ph[0]; if (seen.has(s.fam) && sps.length > 20) continue; seen.add(s.fam);
-    out.push({ u: inatImg(x[0], x[1]), sp: s.nom }); if (out.length >= n) break;
+    if (seen.has(s.fam) && sps.length > 20) continue; seen.add(s.fam);
+    const p0 = s.pres && s.pres[0] && !s.pres[0].local ? s.pres[0] : null, x = s.d.ph[0];
+    out.push({ u: p0 ? p0.u : inatImg(x[0], x[1]), sp: s.nom }); if (out.length >= n) break;
   }
   return out;
 }

@@ -20,7 +20,9 @@ def obs(**kw):
     return out
 C = {}
 C['anoures'] = obs(taxon_id=20979)
-C['membracides'] = obs(taxon_id=47744)
+tm = [x for x in get('taxa', q='Membracidae', rank='family').get('results') or [] if x['name'] == 'Membracidae']
+C['membracides_taxon'] = tm[0]['id'] if tm else None
+C['membracides'] = obs(taxon_id=tm[0]['id']) if tm else []
 t = get('taxa/autocomplete', q='criquet arlequin', locale='fr', per_page=10).get('results') or []
 C['criquet_arlequin_taxa'] = [dict(id=x['id'], name=x['name'], fr=x.get('preferred_common_name'), obs=x.get('observations_count')) for x in t]
 if t: C['criquet_arlequin'] = obs(taxon_id=t[0]['id'])
