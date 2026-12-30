@@ -1,12 +1,13 @@
 {
  "amphibiens": {
-  "u": "https://static.inaturalist.org/photos/601558224/large.jpg",
-  "by": "Elven Remérand",
-  "lic": "",
-  "sp": "Trachycephalus resinifictrix",
-  "obs": 331587811,
-  "ok": false,
-  "pos": "50% 50%"
+  "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/104536443/large.jpg",
+  "by": "Xavier Rufray",
+  "lic": "cc-by-nc",
+  "sp": "Boana diabolica",
+  "obs": 64973769,
+  "ok": true,
+  "pos": "50% 45%",
+  "autorise": false
  },
  "chiropteres": {
   "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/431187877/large.jpeg",
@@ -15,16 +16,18 @@
   "sp": "Vampyrum spectrum",
   "obs": 241903274,
   "ok": true,
-  "pos": "50% 30%"
+  "pos": "50% 30%",
+  "autorise": false
  },
  "membracides": {
-  "u": "https://static.inaturalist.org/photos/642909544/large.jpg",
-  "by": "egon_lind",
-  "lic": "",
-  "sp": "Bocydium globulare",
-  "obs": 352259023,
-  "ok": false,
-  "pos": "50% 50%"
+  "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/256171371/large.jpeg",
+  "by": "Elendil Cocchi",
+  "lic": "cc-by-nc",
+  "sp": "Heteronotus vespiformes",
+  "obs": 148728601,
+  "ok": true,
+  "pos": "50% 45%",
+  "autorise": false
  },
  "phasmes": {
   "u": "https://static.inaturalist.org/photos/359525265/large.jpg",
@@ -33,25 +36,8 @@
   "sp": "Pterinoxylus eucnemis",
   "obs": 184716406,
   "ok": false,
-  "pos": "50% 50%"
- },
- "orthopteres": {
-  "u": "https://static.inaturalist.org/photos/61745556/large.jpg",
-  "by": "Frank Deschandol",
-  "lic": "",
-  "sp": "Monachidium lunum",
-  "obs": 38814515,
-  "ok": false,
-  "pos": "50% 50%"
- },
- "scorpions": {
-  "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/434531808/large.jpeg",
-  "by": "Arnaud Aury",
-  "lic": "cc-by-nc",
-  "sp": "Tityus obscurus",
-  "obs": 243672816,
-  "ok": true,
-  "pos": "50% 50%"
+  "pos": "50% 50%",
+  "autorise": false
  },
  "mantes": {
   "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/113287180/large.jpg",
@@ -61,5 +47,35 @@
   "obs": null,
   "ok": true,
   "pos": "35% 45%"
+ },
+ "orthopteres": {
+  "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/763538674/large.jpg",
+  "by": "Samuel GUIRAUDOU",
+  "lic": "cc-by",
+  "sp": "Monachidium lunum",
+  "obs": 414737875,
+  "ok": true,
+  "pos": "45% 50%",
+  "autorise": false
+ },
+ "scorpions": {
+  "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/434531808/large.jpeg",
+  "by": "Arnaud Aury",
+  "lic": "cc-by-nc",
+  "sp": "Tityus obscurus",
+  "obs": 243672816,
+  "ok": true,
+  "pos": "50% 50%",
+  "autorise": false
+ },
+ "reptiles": {
+  "u": "https://inaturalist-open-data.s3.amazonaws.com/photos/588689924/large.jpg",
+  "by": "nicolas burnel",
+  "lic": "cc-by-nc",
+  "sp": "Boa constrictor",
+  "obs": 325168654,
+  "ok": true,
+  "pos": "75% 45%",
+  "autorise": false
  }
 }
