@@ -35,4 +35,4 @@ for u in C['users']:
                          photos=[dict(id=p['id'], u=p['url'].replace('square', 'medium'), lic=p.get('license_code'), by=p.get('attribution'), dims=p.get('original_dimensions')) for p in o.get('photos') or []]))
 C['boa_utilisateur'] = boas
 os.makedirs('cand', exist_ok=True); json.dump(C, open('cand/candidats.json', 'w'), ensure_ascii=False, indent=1)
-print({k: len(v) for k, v in C.items()})
+print({k: (len(v) if isinstance(v, list) else v) for k, v in C.items()})
